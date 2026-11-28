@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+mvp/node_modules/
+mvp/dist/
+mvp/.astro/
+
+# Sistema operacional e logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Ambiente local
+.env
+.env.*
+!.env.example

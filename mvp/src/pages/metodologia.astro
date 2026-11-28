@@ -1,0 +1,142 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout
+  title="Como calculamos o custo real | Critério"
+  description="Explicação simples e documentação técnica completa de como estimamos o custo real de um ar-condicionado em 5 anos usando dados oficiais do Inmetro."
+  canonicalPath="/metodologia"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-12">
+    <div class="space-y-3 border-b border-[#DCE4E0] pb-7">
+      <span class="font-mono text-xs uppercase tracking-wider text-[#0F5C52] font-semibold">
+        Transparência · Metodologia v1.0
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#142B39] leading-tight">
+        Como calculamos o custo real
+      </h1>
+      <p class="text-base text-[#53636D] leading-relaxed">
+        Começamos pela explicação direta do que entra na conta. Logo abaixo, quem quiser conferir cada fórmula e regra do Inmetro encontra a documentação técnica completa.
+      </p>
+    </div>
+
+    <!-- CAMADA 1: Explicação acessível ao consumidor -->
+    <section aria-label="Explicação simplificada" class="space-y-6">
+      <h2 class="text-xl font-bold tracking-[-0.02em] text-[#142B39]">
+        Em resumo: o que entra na conta
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white border border-[#DCE4E0] rounded-2xl p-5 space-y-2">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">1. Compra + instalação</span>
+          <p class="text-sm text-[#2D404C] leading-relaxed">
+            Somamos o preço de referência do aparelho e uma instalação padrão. Se a marca exigir técnico credenciado para manter a garantia estendida, consideramos esse cuidado na conta.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#DCE4E0] rounded-2xl p-5 space-y-2">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">2. Conta de luz estimada</span>
+          <p class="text-sm text-[#2D404C] leading-relaxed">
+            Partimos do consumo oficial medido pelo Inmetro em laboratório e ajustamos proporcionalmente às horas que você informou — multiplicando pelo valor do kWh da sua região.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#DCE4E0] rounded-2xl p-5 space-y-2">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">3. Cenários de variação do consumo (-15% a +25%)</span>
+          <p class="text-sm text-[#2D404C] leading-relaxed">
+            Cada casa é diferente: sol na parede, tamanho do quarto e temperatura escolhida mudam o gasto real. Por isso mostramos cenários de variação do consumo em vez de prometer um valor exato na conta de luz.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#DCE4E0] rounded-2xl p-5 space-y-2">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">4. Independência editorial</span>
+          <p class="text-sm text-[#2D404C] leading-relaxed">
+            Nenhuma marca paga para aparecer primeiro. Quando trocar um aparelho antigo não se paga na conta de luz, nossa ferramenta diz claramente para você mantê-lo.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#E6F2EF]/70 border border-[#C6E3DC] p-5 space-y-1.5">
+        <h3 class="text-sm font-bold text-[#142B39]">Por que alguns aparelhos “Classe A” aparecem como Classe B?</h3>
+        <p class="text-sm text-[#2D404C] leading-relaxed">
+          O Inmetro tornou a régua mais exigente. Aparelhos que eram Classe A na regra antiga continuam podendo ser vendidos legalmente nas lojas durante o período de transição (até 31/12/2027), mas na régua atual correspondem à Classe B ou inferior. Mostramos as duas informações lado a lado para evitar confusão.
+        </p>
+      </div>
+    </section>
+
+    <!-- CAMADA 2: Documentação técnica aprofundada -->
+    <section aria-label="Documentação técnica aprofundada" class="space-y-4 pt-6 border-t border-[#DCE4E0]">
+      <div class="space-y-1">
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-[#142B39]">
+          Documentação técnica aprofundada
+        </h2>
+        <p class="text-sm text-[#53636D]">
+          Abra os blocos abaixo para auditar fórmulas, portarias oficiais e critérios de seleção dos dados.
+        </p>
+      </div>
+
+      <details class="group bg-white border border-[#DCE4E0] rounded-2xl p-5" open>
+        <summary class="cursor-pointer font-bold text-sm text-[#142B39] list-none flex items-center justify-between gap-4 min-h-[44px]">
+          <span>Fórmulas matemáticas e tarifa marginal variável</span>
+          <span class="text-xs font-mono text-[#0F5C52] group-open:hidden">Expandir +</span>
+          <span class="text-xs font-mono text-[#53636D] hidden group-open:inline">Recolher −</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-[#EFF3F0] space-y-3">
+          <div class="bg-[#F8F9F6] border border-[#DCE4E0] rounded-xl p-4 font-mono text-xs sm:text-sm text-[#142B39] space-y-2 overflow-x-auto">
+            <p><strong>Horas anuais:</strong> H_ano = horas/dia × dias/mês × meses/ano</p>
+            <p><strong>Consumo estimado:</strong> kWh_est = kWh_PBE × (H_ano / 2080) × F</p>
+            <p class="text-[#53636D] text-xs">onde F ∈ &#123; 0,85 (inferior); 1,00 (base); 1,25 (superior) &#125;</p>
+            <p><strong>Custo anual de energia:</strong> E_ano = kWh_est × tarifa_marginal</p>
+            <p><strong>Custo total (TCO em N anos):</strong> TCO = Preço_efetivo + Instalação + (E_ano + Manutenção) × N</p>
+          </div>
+          <p class="text-xs text-[#53636D] leading-relaxed">
+            <strong>Tarifa marginal variável:</strong> deve refletir o custo real de cada kWh adicional consumido (TE + TUSD + tributos), excluindo cobranças fixas como a contribuição de iluminação pública (COSIP/CIP).
+          </p>
+        </div>
+      </details>
+
+      <details class="group bg-white border border-[#DCE4E0] rounded-2xl p-5">
+        <summary class="cursor-pointer font-bold text-sm text-[#142B39] list-none flex items-center justify-between gap-4 min-h-[44px]">
+          <span>Base normativa: Portaria Inmetro nº 550/2026 e prazos de transição</span>
+          <span class="text-xs font-mono text-[#0F5C52] group-open:hidden">Expandir +</span>
+          <span class="text-xs font-mono text-[#53636D] hidden group-open:inline">Recolher −</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-[#EFF3F0] space-y-3 text-sm text-[#2D404C] leading-relaxed">
+          <p>
+            Em verificação normativa realizada em 28/11/2026, confirmamos que a <strong>Portaria Inmetro nº 550, de 10/09/2026</strong> (DOU 11/09/2026) revogou expressamente a Portaria nº 269/2021 e consolidou as faixas vigentes para condicionadores de ar Split Hi-Wall:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Pisos confirmados:</strong> Classe A exige <span class="font-mono">IDRS ≥ 7,00 Wh/Wh</span>; Classe B exige <span class="font-mono">IDRS ≥ 6,00 Wh/Wh</span>.</li>
+            <li><strong>Prazos legais de transição:</strong> fabricação/importação na regra anterior até 31/12/2025; comercialização por fabricantes até 31/12/2026; venda de estoques no varejo até <strong>31/12/2027</strong>.</li>
+            <li><strong>Isolamento abaixo de 6,00 Wh/Wh:</strong> por divergência entre fontes secundárias sobre o piso exato da Classe C, modelos com <span class="font-mono">IDRS &lt; 6,00</span> não recebem letra recalculada até conferência direta do Anexo I consolidado da Portaria nº 550/2026.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="group bg-white border border-[#DCE4E0] rounded-2xl p-5">
+        <summary class="cursor-pointer font-bold text-sm text-[#142B39] list-none flex items-center justify-between gap-4 min-h-[44px]">
+          <span>Critérios de seleção do catálogo e três níveis de dados</span>
+          <span class="text-xs font-mono text-[#0F5C52] group-open:hidden">Expandir +</span>
+          <span class="text-xs font-mono text-[#53636D] hidden group-open:inline">Recolher −</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-[#EFF3F0] space-y-3 text-sm text-[#2D404C] leading-relaxed">
+          <p>
+            Entram na comparação apenas registros que possuem simultaneamente <span class="font-mono">Status do Registro = Ativo</span> e <span class="font-mono">Status do Modelo = Incluido</span> no CSV oficial do PBE Inmetro (base de 7.770 linhas auditada em 28/11/2026).
+          </p>
+          <p>
+            Separamos rigorosamente: (1) <strong>dado laboratorial oficial</strong> (Inmetro, ciclo de 2.080h/ano), (2) <strong>estimativa proporcional analítica</strong> (faixa -15% a +25%) e (3) <strong>consumo real medido</strong> (não disponível sem medidor físico no ambiente). Nunca comparamos pressão sonora (<span class="font-mono">LpA</span>) com potência sonora (<span class="font-mono">LwA</span>).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <div class="pt-4">
+      <a
+        href="/ar-condicionado/custo-real"
+        class="inline-flex items-center px-5 py-3 rounded-xl bg-[#142B39] text-white text-sm font-semibold hover:bg-[#0E1F2A] transition-colors min-h-[46px]"
+      >
+        ← Voltar para o comparador
+      </a>
+    </div>
+  </article>
+</Layout>

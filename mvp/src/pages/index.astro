@@ -1,0 +1,239 @@
+---
+import Layout from '../components/Layout.astro';
+import catalogData from '../data/ac_12k.json';
+import type { AcCatalog } from '../domain/types';
+import { DEFAULT_USAGE_PROFILE, evaluateCatalogModels } from '../domain/tcoEngine';
+
+// Demonstração real calculada pelo próprio motor determinístico com o catálogo auditado
+const catalog = catalogData as unknown as AcCatalog;
+const demoEval = evaluateCatalogModels(catalog.modelos, DEFAULT_USAGE_PROFILE);
+const demoCheap = demoEval.results.find((r) => r.model.id === 'philco-pac12fi')!;
+const demoBest = demoEval.results.find((r) => r.model.id === 'elgin-hjfi12c2wb')!;
+
+const demoDiffBase = Math.round(demoCheap.tcoTotalBrl.base - demoBest.tcoTotalBrl.base);
+const demoDiffMin = Math.round(demoCheap.tcoTotalBrl.inferior - demoBest.tcoTotalBrl.inferior);
+const demoDiffMax = Math.round(demoCheap.tcoTotalBrl.superior - demoBest.tcoTotalBrl.superior);
+const demoPurchaseDiff = Math.round(
+  demoBest.model.preco_referencia_brl.ponto_simulacao -
+    demoCheap.model.preco_referencia_brl.ponto_simulacao
+);
+const maxBar = Math.max(demoCheap.tcoTotalBrl.base, demoBest.tcoTotalBrl.base);
+
+const calcPct = (val: number) => `${Math.round((val / maxBar) * 1000) / 10}%`;
+const brl = (val: number) =>
+  Math.round(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+const demoMaint = DEFAULT_USAGE_PROFILE.annualMaintenanceBrl * DEFAULT_USAGE_PROFILE.horizonYears;
+const cheapEnergy = demoCheap.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFILE.horizonYears;
+const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFILE.horizonYears;
+---
+
+<Layout
+  title="Critério — O preço na loja é só o começo"
+  description="Descubra gratuitamente e sem cadastro quanto um ar-condicionado realmente custa ao longo de 5 anos somando compra, instalação, manutenção e conta de luz."
+  canonicalPath="/"
+>
+  <!-- Primeira dobra: Proposta de valor + Demonstração real em escala comum -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-16 sm:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Coluna Editorial (Esquerda) -->
+      <div class="lg:col-span-6 space-y-6">
+        <h1 class="text-4xl sm:text-[46px] font-extrabold tracking-[-0.035em] text-[#142B39] leading-[1.08]">
+          O preço na loja é só o começo.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#4B5C66] leading-relaxed">
+          Um aparelho mais barato hoje pode custar milhares de reais a mais na sua conta de luz. Simule gratuitamente e sem cadastro o custo real em 5 anos antes de comprar ou trocar — com dados oficiais do Inmetro.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <a
+            href="/ar-condicionado/custo-real"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#142B39] text-white text-sm font-semibold hover:bg-[#0E1F2A] transition-colors shadow-xs min-h-[48px]"
+          >
+            <span>Simular custo real agora</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/metodologia"
+            class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white border border-[#DCE4E0] text-[#142B39] text-sm font-medium hover:bg-[#EFF3F0] transition-colors min-h-[48px]"
+          >
+            Como calculamos
+          </a>
+        </div>
+
+        <!-- Sinais discretos de confiança -->
+        <ul class="pt-3 border-t border-[#DCE4E0] flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#4B5C66]">
+          <li class="inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#167568]" aria-hidden="true"></span>
+            Gratuito e sem cadastro
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#167568]" aria-hidden="true"></span>
+            Dados oficiais do Inmetro
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#167568]" aria-hidden="true"></span>
+            Sem ranking patrocinado
+          </li>
+        </ul>
+      </div>
+
+      <!-- Demonstração Visual Real do Catálogo (Direita) -->
+      <div class="lg:col-span-6">
+        <div class="bg-white border border-[#DCE4E0] rounded-2xl p-5 sm:p-6 shadow-[0_4px_24px_rgba(20,43,57,0.05)] space-y-5">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[#0F5C52] font-semibold">
+              Exemplo real · 12.000 BTU em 5 anos
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-[#142B39] tracking-[-0.02em]">
+              Mais barato na compra ≠ mais barato no bolso
+            </h2>
+          </div>
+
+          <!-- Barras em escala comum -->
+          <div class="space-y-4">
+            <!-- Barra 1: Mais barato na compra (Philco Convencional) -->
+            <div class="space-y-1.5">
+              <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
+                <div>
+                  <span class="font-semibold text-[#142B39]">Mais barato na loja</span>
+                  <span class="text-[#4B5C66] ml-1.5 text-xs">({demoCheap.model.nome_comercial.replace('Split Hi Wall ', '')})</span>
+                </div>
+                <span class="font-mono font-bold text-[#142B39] tabular-nums shrink-0">
+                  {brl(demoCheap.tcoTotalBrl.base)}
+                </span>
+              </div>
+              <div
+                class="h-3.5 w-full rounded-full bg-[#EFF3F0] overflow-hidden flex"
+                role="img"
+                aria-label={`Philco Convencional: total estimado ${brl(demoCheap.tcoTotalBrl.base)} em 5 anos — aparelho ${brl(demoCheap.model.preco_referencia_brl.ponto_simulacao)}, instalação ${brl(demoCheap.installCostBrl)}, energia ${brl(cheapEnergy)}, manutenção ${brl(demoMaint)}`}
+              >
+                <div style={`width: ${calcPct(demoCheap.model.preco_referencia_brl.ponto_simulacao)}`} class="bg-[#142B39] h-full" />
+                <div style={`width: ${calcPct(demoCheap.installCostBrl)}`} class="bg-[#53636D] h-full" />
+                <div style={`width: ${calcPct(cheapEnergy)}`} class="bg-[#C2783B] h-full" />
+                <div style={`width: ${calcPct(demoMaint)}`} class="bg-[#CBD5D0] h-full" />
+              </div>
+              <p class="text-xs text-[#4B5C66] tabular-nums">
+                Aparelho {brl(demoCheap.model.preco_referencia_brl.ponto_simulacao)} + inst. {brl(demoCheap.installCostBrl)} · Energia ~{brl(cheapEnergy)} ({brl(demoCheap.estimatedMonthlyEnergyBrl.base)}/mês) + manut. {brl(demoMaint)}
+              </p>
+            </div>
+
+            <!-- Barra 2: Menor custo real (Elgin Eco Inverter II) -->
+            <div class="space-y-1.5">
+              <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
+                <div>
+                  <span class="font-semibold text-[#0F5C52]">Menor custo real</span>
+                  <span class="text-[#4B5C66] ml-1.5 text-xs">({demoBest.model.nome_comercial})</span>
+                </div>
+                <span class="font-mono font-bold text-[#0F5C52] tabular-nums shrink-0">
+                  {brl(demoBest.tcoTotalBrl.base)}
+                </span>
+              </div>
+              <div
+                class="h-3.5 w-full rounded-full bg-[#EFF3F0] overflow-hidden flex"
+                role="img"
+                aria-label={`Elgin Eco Inverter II: total estimado ${brl(demoBest.tcoTotalBrl.base)} em 5 anos — aparelho ${brl(demoBest.model.preco_referencia_brl.ponto_simulacao)}, instalação credenciada ${brl(demoBest.installCostBrl)}, energia ${brl(bestEnergy)}, manutenção ${brl(demoMaint)}`}
+              >
+                <div style={`width: ${calcPct(demoBest.model.preco_referencia_brl.ponto_simulacao)}`} class="bg-[#142B39] h-full" />
+                <div style={`width: ${calcPct(demoBest.installCostBrl)}`} class="bg-[#53636D] h-full" />
+                <div style={`width: ${calcPct(bestEnergy)}`} class="bg-[#167568] h-full" />
+                <div style={`width: ${calcPct(demoMaint)}`} class="bg-[#CBD5D0] h-full" />
+              </div>
+              <p class="text-xs text-[#4B5C66] tabular-nums">
+                Aparelho {brl(demoBest.model.preco_referencia_brl.ponto_simulacao)} (+{brl(demoPurchaseDiff)}) + inst. credenciada {brl(demoBest.installCostBrl)} · Energia ~{brl(bestEnergy)} ({brl(demoBest.estimatedMonthlyEnergyBrl.base)}/mês) + manut. {brl(demoMaint)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Destaque discreto da economia estimada -->
+          <div class="rounded-xl bg-[#E6F2EF]/80 border border-[#C6E3DC] px-4 py-3 flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-xs font-semibold text-[#142B39]">
+              Economia estimada em 5 anos
+            </span>
+            <div class="text-right">
+              <span class="font-mono font-bold text-sm text-[#0F5C52] tabular-nums">
+                ~{brl(demoDiffBase)}
+              </span>
+              <span class="block text-[11px] font-mono text-[#4B5C66] tabular-nums">
+                cenários (-15% a +25%): {brl(demoDiffMin)} a {brl(demoDiffMax)}
+              </span>
+            </div>
+          </div>
+
+          <!-- Legenda completa da escala comum (todos os componentes) -->
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 border-t border-[#EFF3F0] text-xs text-[#4B5C66]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#142B39]"></span>Aparelho</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#53636D]"></span>Instalação</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#167568]"></span>Energia (eficiente)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#C2783B]"></span>Energia (alto consumo)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#CBD5D0]"></span>Manutenção</span>
+          </div>
+
+          <!-- Nota de transparência exata e alinhada ao motor -->
+          <p class="text-xs text-[#4B5C66] bg-[#F8F9F6] rounded-lg px-3.5 py-2.5 leading-relaxed">
+            <strong>Estimativa ilustrativa</strong> para 8h/dia, 25 dias/mês, 9 meses/ano, tarifa de R$ 1,00/kWh, manutenção de R$ 150/ano e instalação padrão de R$ 700 (R$ 750 no Elgin, pela exigência de instalador credenciado para garantia estendida). Não é medição real.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona em 3 passos simples -->
+  <section class="border-t border-[#DCE4E0] bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-10">
+      <div class="max-w-xl space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#142B39]">
+          Decida em menos de um minuto
+        </h2>
+        <p class="text-sm sm:text-base text-[#4B5C66]">
+          Sem planilhas, sem precisar decorar siglas técnicas e sem esconder o que pode mudar a conta.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-[#F8F9F6] border border-[#DCE4E0] p-6 space-y-2.5">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">01 · Seu uso</span>
+          <h3 class="text-base font-bold text-[#142B39]">Informe como você usa</h3>
+          <p class="text-sm text-[#4B5C66] leading-relaxed">
+            Escolha se quer comprar um aparelho novo ou avaliar se vale trocar o antigo. Ajuste horas por dia e o valor do seu kWh.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#F8F9F6] border border-[#DCE4E0] p-6 space-y-2.5">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">02 · Conta completa</span>
+          <h3 class="text-base font-bold text-[#142B39]">Veja o custo real em 5 anos</h3>
+          <p class="text-sm text-[#4B5C66] leading-relaxed">
+            Somamos preço de referência, instalação (incluindo exigência de credenciado para garantia), manutenção e cenários de variação do consumo de energia.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#F8F9F6] border border-[#DCE4E0] p-6 space-y-2.5">
+          <span class="font-mono text-xs font-semibold text-[#0F5C52]">03 · Decisão honesta</span>
+          <h3 class="text-base font-bold text-[#142B39]">Compre certo — ou não troque</h3>
+          <p class="text-sm text-[#4B5C66] leading-relaxed">
+            Se você usa pouco o ar-condicionado, avisamos claramente quando manter o aparelho atual é a opção mais econômica.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA de fechamento limpo -->
+      <div class="rounded-2xl bg-[#142B39] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <h3 class="text-lg sm:text-xl font-bold tracking-[-0.02em]">
+            Pronto para comparar modelos de ar-condicionado 12.000 BTU?
+          </h3>
+          <p class="text-sm text-[#CBD5D0]">
+            8 modelos de 12.000 BTU conferidos na tabela oficial do Inmetro — gratuito e sem cadastro.
+          </p>
+        </div>
+        <a
+          href="/ar-condicionado/custo-real"
+          class="shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#167568] hover:bg-[#126257] text-white text-sm font-semibold transition-colors min-h-[46px]"
+        >
+          Abrir comparador →
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,434 @@
+{
+  "metadata": {
+    "experimento": "Experimento 01 - Fase 01B (Final — Somente Modelos Vigentes: Status do Registro = Ativo E Status do Modelo = Incluido)",
+    "categoria": "Ar-Condicionado Split Hi-Wall 12.000 BTU/h (220V, Ciclo Frio, R-32)",
+    "fonte_oficial_csv": "https://pbe.inmetro.gov.br/#/programas (arquivo local: experimento_01/pbe_inmetro_condicionadores_ar.csv — 7.770 registros)",
+    "data_verificacao": "2026-11-28",
+    "regras_qualidade": [
+      "Somente registros vigentes simultaneamente em Status do Registro = Ativo E Status do Modelo = Incluido.",
+      "Registros excluidos preservados separadamente em registros_historicos (exclusao no PBE nao implica defeito, irregularidade ou baixa qualidade).",
+      "Zero agrupamento de revisoes ou codigos diferentes; zero medias de conflitos.",
+      "Separacao explicita entre preco observado para o codigo exato vs. faixa generica da linha comercial.",
+      "Sem comparacao indevida entre pressao sonora (LpA) e potencia sonora (LwA)."
+    ],
+    "total_modelos_vigentes": 8
+  },
+  "modelos": [
+    {
+      "id": "daikin-ftkp12s5vl",
+      "marca": "DAIKIN",
+      "nome_comercial": "Daikin EcoSwing Smart Gold R-32",
+      "modelo_pbe": "FTKP12S5VL / RKP12S5VL",
+      "codigo_evaporadora": "FTKP12S5VL",
+      "codigo_condensadora": "RKP12S5VL",
+      "registro_inmetro": {
+        "numero": "001167/2021",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 8.30,
+        "consumo_anual_kwh": 350.0,
+        "classe": "A",
+        "potencia_35c_carga_total_w": 877.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Mantido como null ate confirmacao no manual especifico da revisao FTKP12S5VL (evitado reaproveitar dB de FTKP12Q5VL)",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto + 10 anos compressor condicionados a instalacao por rede credenciada Daikin.",
+        "origem": "daikin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa observada para o codigo exato FTKP12S5VL/RKP12S5VL em grandes redes (Magalu, Casas Bahia, Ponto, Frigelar, Leveros)",
+        "faixa_min": 3000,
+        "faixa_max": 3600,
+        "ponto_simulacao": 3300,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Substitui FTKP12Q5VL/RKP12Q5VL (que consta com Status do Modelo = Excluido no CSV PBE). Ruido especifico do codigo S5VL pendente de confirmacao em manual primario."
+    },
+    {
+      "id": "elgin-hjfi12c2wb",
+      "marca": "Elgin",
+      "nome_comercial": "Elgin Eco Inverter II",
+      "modelo_pbe": "HJFI12C2WB / HJFE12C2CB",
+      "codigo_evaporadora": "HJFI12C2WB",
+      "codigo_condensadora": "HJFE12C2CB",
+      "registro_inmetro": {
+        "numero": "006724/2014",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 7.62,
+        "consumo_anual_kwh": 382.0,
+        "classe": "A",
+        "potencia_35c_carga_total_w": 1080.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Mantido como null ate confirmacao de LpA vs LwA no manual oficial Elgin",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 36,
+        "compressor_meses": 120,
+        "condicoes": "Confirmado em elgin.com.br: 3 anos produto + ate 10 anos compressor APENAS com instalacao por empresa/tecnico credenciado Elgin (com CTI); sem credenciado, fica restrita a garantia legal de 90 dias.",
+        "origem": "elgin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa generica observada para a linha comercial Elgin Eco Inverter II 12k (confirmar preco do codigo exato HJFI12C2WB na loja)",
+        "faixa_min": 1900,
+        "faixa_max": 2400,
+        "ponto_simulacao": 2100,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Existem outros codigos vigentes Elgin 12k com consumos distintos no PBE (ex.: HJFI12C2WF = 406 kWh/ano; HIFI12C2WA = 542 kWh/ano). Conferir sempre o codigo exato na etiqueta."
+    },
+    {
+      "id": "lg-s3nq120akh0",
+      "marca": "LG",
+      "nome_comercial": "LG Dual Inverter R-32 (12.000 BTU)",
+      "modelo_pbe": "S3NQ120AKH0 + S3UQ120AKH0",
+      "codigo_evaporadora": "S3NQ120AKH0",
+      "codigo_condensadora": "S3UQ120AKH0",
+      "registro_inmetro": {
+        "numero": "004733/2023",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Dual Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 7.60,
+        "consumo_anual_kwh": 382.5,
+        "classe": "A",
+        "potencia_35c_carga_total_w": 1010.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Nao verificado no manual especifico de S3NQ120AKH0",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": 120,
+        "condicoes": "1 ano produto + 10 anos compressor conforme politica padrao LG Brasil (validar certificado do modelo exato).",
+        "origem": "leveros.com.br (2026-11-28) — pendente confirmacao direta em lg.com/br"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa generica observada para a linha comercial LG Dual Inverter 12k R-32 (nao verificada especificamente para o codigo S3NQ120AKH0)",
+        "faixa_min": 2400,
+        "faixa_max": 3000,
+        "ponto_simulacao": 2650,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Codigo comercial de loja difere frequentemente do codigo tecnico PBE; confirmar correspondencia exata antes de publicar links comerciais."
+    },
+    {
+      "id": "midea-42agvci12m5",
+      "marca": "Midea",
+      "nome_comercial": "Springer Midea Xtreme Save / AirVolution Connect",
+      "modelo_pbe": "42AGVCI12M5/38AGVCI12M5",
+      "codigo_evaporadora": "42AGVCI12M5",
+      "codigo_condensadora": "38AGVCI12M5",
+      "registro_inmetro": {
+        "numero": "006337/2023",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 6.00,
+        "consumo_anual_kwh": 484.4,
+        "classe": "A",
+        "potencia_35c_carga_total_w": 937.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Mantido como null ate confirmacao de criterio LpA vs LwA no manual oficial Midea",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto condicionados a instalacao por rede credenciada Midea Carrier; 10 anos compressor (confirmar termos exatos em midea.com.br).",
+        "origem": "leverosintegra.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa observada para o codigo 42AGVCI12M5/38AGVCI12M5 em varejistas BR",
+        "faixa_min": 2100,
+        "faixa_max": 2800,
+        "ponto_simulacao": 2350,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Nao confundir com 42AFVCI12S5/38TVCI12S5 nem com a linha Midea AI Ecomaster (codigos EZVCA/EZVCB)."
+    },
+    {
+      "id": "gree-gwc12atc-d6dna1bb",
+      "marca": "Gree",
+      "nome_comercial": "Gree G-Top Auto Inverter",
+      "modelo_pbe": "GWC12ATC-D6DNA1BB",
+      "codigo_evaporadora": "GWC12ATC-D6DNA1BB/I",
+      "codigo_condensadora": "GWC12ATC-D6DNA1BB/O",
+      "registro_inmetro": {
+        "numero": "006408/2014",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 6.01,
+        "consumo_anual_kwh": 484.0,
+        "classe": "B",
+        "potencia_35c_carga_total_w": 1100.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28 — selecionada estritamente a linha Status do Modelo = Incluido)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Omitido como null por ambiguidade LpA vs LwA em varejistas",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 60,
+        "compressor_meses": 120,
+        "condicoes": "Ate 5 anos produto e 10 anos compressor condicionados a instalacao por credenciado Gree.",
+        "origem": "gree.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa generica observada para a linha comercial Gree G-Top Auto Inverter 12k",
+        "faixa_min": 2100,
+        "faixa_max": 2600,
+        "ponto_simulacao": 2300,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Consta uma segunda linha identica com Status do Modelo = Excluido no CSV PBE (preservada apenas como registro historico)."
+    },
+    {
+      "id": "samsung-ar12dyfaawknaz",
+      "marca": "SAMSUNG",
+      "nome_comercial": "Samsung WindFree AI R-32",
+      "modelo_pbe": "AR12DYFAAWKNAZ + AR12DYFAAWKXAZ",
+      "codigo_evaporadora": "AR12DYFAAWKNAZ",
+      "codigo_condensadora": "AR12DYFAAWKXAZ",
+      "registro_inmetro": {
+        "numero": "012321/2024",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Digital Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 6.00,
+        "consumo_anual_kwh": 488.0,
+        "classe": "B",
+        "potencia_35c_carga_total_w": 1170.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28 — linha vigente Incluido e Classe B; linha Classe A consta como Excluido)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Mantido como null ate confirmacao de criterio LpA vs LwA no manual oficial Samsung do codigo AR12DYFAAWKNAZ",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": 120,
+        "condicoes": "1 ano produto + 10 anos compressor Digital Inverter (validar certificado em samsung.com/br).",
+        "origem": "poloar.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Preco exato observado em print de oferta Amazon Black Friday (26/11/2026: R$ 1.921,34 Pix) e faixa comercial tipica (R$ 2.300-3.200)",
+        "faixa_min": 1921,
+        "faixa_max": 3200,
+        "ponto_simulacao": 2650,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "CORRIGIDO: Na linha vigente (Status do Modelo = Incluido) do CSV PBE, o modelo consta como Classe B (IDRS 6.00, 488.0 kWh/ano). A linha Classe A esta com Status do Modelo = Excluido."
+    },
+    {
+      "id": "tcl-tac-12ctg2-inv",
+      "marca": "TCL",
+      "nome_comercial": "TCL T-Pro 2.0 Inverter (Só Frio)",
+      "modelo_pbe": "TAC-12CTG2-INV",
+      "codigo_evaporadora": "TAC-12CTG2-INV",
+      "codigo_condensadora": "TAC-12CTG2-INV",
+      "registro_inmetro": {
+        "numero": "003924/2024",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Variável (Inverter)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 5.50,
+        "consumo_anual_kwh": 508.0,
+        "classe": "A",
+        "potencia_35c_carga_total_w": 1143.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28)"
+      },
+      "ruido_db": {
+        "evaporadora_min": null,
+        "evaporadora_max": null,
+        "condensadora": null,
+        "tipo_medicao": "Nao verificado no manual especifico de TAC-12CTG2-INV",
+        "origem": null
+      },
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": null,
+        "condicoes": "1 ano garantia padrao de fabrica; politica de extensao do compressor pendente de confirmacao em manual oficial TCL.",
+        "origem": "leveros.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa generica observada para a linha comercial TCL T-Pro 2.0 12k",
+        "faixa_min": 1850,
+        "faixa_max": 2200,
+        "ponto_simulacao": 2000,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Confirmar preco exato do codigo TAC-12CTG2-INV (So Frio) antes de publicar links."
+    },
+    {
+      "id": "philco-pac12fi",
+      "marca": "PHILCO",
+      "nome_comercial": "Philco Split Hi Wall Convencional R-32",
+      "modelo_pbe": "PAC12FI",
+      "codigo_evaporadora": "PAC12FI",
+      "codigo_condensadora": "PAC12FI",
+      "registro_inmetro": {
+        "numero": "009156/2024",
+        "status_registro": "Ativo",
+        "status_modelo": "Incluido",
+        "url_origem": "https://pbe.inmetro.gov.br/#/programas",
+        "data_verificacao": "2026-11-28"
+      },
+      "capacidade_btu": 12000,
+      "ciclo": "Frio",
+      "tecnologia": "Velocidade Fixa (Convencional On/Off)",
+      "fluido_refrigerante": "R32",
+      "tensao_v": "220 (monofásico/bifásico)",
+      "eficiencia_inmetro": {
+        "idrs_wh_wh": 3.14,
+        "consumo_anual_kwh": 869.0,
+        "classe": "F",
+        "potencia_35c_carga_total_w": 1230.0,
+        "base_horas_ano": 2080,
+        "origem": "CSV oficial PBE Inmetro (2026-11-28)"
+      },
+      "ruido_db": {
+        "evaporadora_min": 42,
+        "evaporadora_max": 42,
+        "condensadora": "55",
+        "tipo_medicao": "Potencia sonora (LwA) dB(A) conforme ficha oficial philco.com.br — NAO comparar com pressao sonora (LpA)",
+        "origem": "philco.com.br (2026-11-28)"
+      },
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": 24,
+        "condicoes": "1 ano produto; verificar condicoes de extensao do compressor no manual oficial Philco.",
+        "origem": "philco.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "tipo_preco": "Faixa observada para o codigo exato PAC12FI em varejistas BR",
+        "faixa_min": 1600,
+        "faixa_max": 2000,
+        "ponto_simulacao": 1750,
+        "data_verificacao": "2026-11-28"
+      },
+      "informacoes_ausentes_ou_conflitantes": "Referencia vigente de modelo Convencional (On/Off) homologado na nova norma IDRS."
+    }
+  ],
+  "registros_historicos": [
+    {
+      "marca": "DAIKIN",
+      "modelo_pbe": "FTKP12Q5VL / RKP12Q5VL",
+      "numero_registro": "001167/2021",
+      "status_registro": "Ativo",
+      "status_modelo": "Excluido",
+      "idrs_wh_wh": 7.20,
+      "consumo_anual_kwh": 403.6,
+      "classe": "A",
+      "nota": "Preservado apenas como registro historico (substituido no catalogo vigente por FTKP12S5VL/RKP12S5VL). Exclusao no PBE nao representa defeito nem irregularidade."
+    },
+    {
+      "marca": "SAMSUNG",
+      "modelo_pbe": "AR12DYFAAWKNAZ + AR12DYFAAWKXAZ (linha historica Classe A)",
+      "numero_registro": "012321/2024",
+      "status_registro": "Ativo",
+      "status_modelo": "Excluido",
+      "idrs_wh_wh": 6.00,
+      "consumo_anual_kwh": 488.0,
+      "classe": "A",
+      "nota": "Linha historica excluida; a linha vigente (Status do Modelo = Incluido) sob o mesmo registro consta como Classe B."
+    }
+  ]
+}

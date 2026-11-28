@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Critério — O preço na loja é só o começo">
+  <rect width="1200" height="630" fill="#F8F9F6" />
+  <rect x="0" y="0" width="1200" height="8" fill="#142B39" />
+  <g transform="translate(88, 92)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#142B39" />
+    <circle cx="20" cy="20" r="8" fill="none" stroke="#F8F9F6" stroke-width="2.5" />
+    <path d="M26 26l6 6" stroke="#167568" stroke-width="3" stroke-linecap="round" />
+    <text x="60" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#142B39">critério</text>
+
+    <text x="0" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" fill="#142B39">O preço na loja é só o começo.</text>
+    <text x="0" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="600" fill="#167568">Descubra o custo real em 5 anos.</text>
+
+    <text x="0" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#53636D">Compare preço, instalação e conta de luz estimada para ar-condicionado</text>
+    <text x="0" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#53636D">12.000 BTU com dados oficiais do Inmetro — sem ranking pago.</text>
+
+    <g transform="translate(0, 404)">
+      <rect x="0" y="0" width="290" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
+      <text x="20" y="34" font-family="monospace" font-size="19" font-weight="600" fill="#142B39">Dados oficiais Inmetro</text>
+
+      <rect x="312" y="0" width="290" height="54" rx="10" fill="#E6F2EF" stroke="#B8D8D0" stroke-width="1.5" />
+      <text x="332" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#0F5C52">Variação de consumo -15% a +25%</text>
+
+      <rect x="624" y="0" width="290" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
+      <text x="644" y="34" font-family="monospace" font-size="19" font-weight="600" fill="#142B39">100% independente</text>
+    </g>
+  </g>
+</svg>

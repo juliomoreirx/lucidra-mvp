@@ -1,0 +1,192 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  allowQueryNoIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  allowQueryNoIndex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://criterio.exemplo.br';
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Início' },
+  { href: '/ar-condicionado/custo-real', label: 'Comparador' },
+  { href: '/metodologia', label: 'Metodologia' },
+  { href: '/privacidade', label: 'Privacidade' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph estático -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}/og-default.svg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}/og-default.svg`} />
+
+    <!-- Tipografia editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {allowQueryNoIndex && (
+      <script is:inline>
+        if (window.location.search && window.location.search.length > 1) {
+          const meta = document.createElement('meta');
+          meta.name = 'robots';
+          meta.content = 'noindex, follow';
+          document.head.appendChild(meta);
+        }
+      </script>
+    )}
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F8F9F6] text-[#142B39] antialiased selection:bg-[#E0E8E4] selection:text-[#142B39]">
+    <!-- Link de salto acessível (WCAG 2.2) -->
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#142B39] focus:text-white focus:text-sm focus:font-medium"
+    >
+      Ir para o conteúdo principal
+    </a>
+
+    <!-- Identificação discreta exclusiva do ambiente de protótipo local -->
+    <div
+      role="note"
+      aria-label="Aviso de ambiente de protótipo local"
+      class="bg-[#142B39] text-[#E0E8E4] text-[11px] py-1.5 px-4 text-center border-b border-white/10"
+    >
+      <span class="font-mono uppercase tracking-wider text-[#92C9BF] mr-2">Ambiente local</span>
+      <span>Protótipo em avaliação · Dados reais do Inmetro · Links de lojas desativados</span>
+    </div>
+
+    <header class="bg-[#F8F9F6]/90 backdrop-blur-md border-b border-[#DCE4E0] sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+        <!-- Identidade tipográfica própria (Território Critério / Lupa) -->
+        <a href="/" class="flex items-center gap-2.5 group py-1" aria-label="Critério — Página inicial">
+          <span
+            class="w-8 h-8 rounded-lg bg-[#142B39] text-[#F8F9F6] flex items-center justify-center shadow-xs group-hover:bg-[#0E1F2A] transition-colors"
+            aria-hidden="true"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.2" />
+              <path d="M15.2 15.2L20 20" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="font-bold text-lg tracking-[-0.03em] text-[#142B39]">critério</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-0.5 sm:gap-1.5">
+          {navLinks.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors min-h-[44px] inline-flex items-center whitespace-nowrap',
+                  isActive
+                    ? 'bg-[#E0E8E4] text-[#142B39] font-semibold'
+                    : 'text-[#53636D] hover:text-[#142B39] hover:bg-[#EFF3F0]',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[#DCE4E0] bg-white mt-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span
+                class="w-6 h-6 rounded-md bg-[#142B39] text-[#F8F9F6] flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.4" />
+                  <path d="M15.2 15.2L20 20" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="font-bold text-base tracking-[-0.03em] text-[#142B39]">critério</span>
+            </div>
+            <p class="text-[#53636D] leading-relaxed text-xs">
+              Ferramenta independente para ajudar você a enxergar quanto um produto custa de verdade antes de comprar ou trocar.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-semibold text-[#142B39] text-xs uppercase tracking-wider">Independência e receita</h2>
+            <p class="text-[#53636D] leading-relaxed text-xs">
+              Quando links para lojas estiverem ativos, poderemos receber comissão de afiliado sem custo extra para você. A ordem dos resultados nunca é vendida nem influenciada por comissão.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-semibold text-[#142B39] text-xs uppercase tracking-wider">Transparência</h2>
+            <ul class="space-y-1 text-xs text-[#53636D]">
+              <li>
+                <a href="/ar-condicionado/custo-real" class="hover:text-[#142B39] underline-offset-4 hover:underline inline-flex items-center min-h-[32px]">
+                  Comparador de ar-condicionado 12.000 BTU
+                </a>
+              </li>
+              <li>
+                <a href="/metodologia" class="hover:text-[#142B39] underline-offset-4 hover:underline inline-flex items-center min-h-[32px]">
+                  Como calculamos o custo real
+                </a>
+              </li>
+              <li>
+                <a href="/privacidade" class="hover:text-[#142B39] underline-offset-4 hover:underline inline-flex items-center min-h-[32px]">
+                  Privacidade e uso de dados
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-[#EFF3F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#53636D]">
+          <p>Dados energéticos de referência: tabela oficial Inmetro (PBE/IDRS), atualizada em 28/11/2026.</p>
+          <p class="font-mono text-[11px] text-[#53636D]">Metodologia v1.0</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

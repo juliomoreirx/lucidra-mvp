@@ -1,0 +1,81 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout
+  title="Privacidade e uso de dados | Critério"
+  description="Entenda de forma direta como tratamos seus dados no Critério, sem cadastro obrigatório, sem cookies de rastreamento e com separação clara entre protótipo local e produção."
+  canonicalPath="/privacidade"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-10">
+    <div class="space-y-3 border-b border-[#DCE4E0] pb-7">
+      <span class="font-mono text-xs uppercase tracking-wider text-[#0F5C52] font-semibold">
+        Privacidade e Transparência
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#142B39] leading-tight">
+        Sua simulação fica com você
+      </h1>
+      <p class="text-base text-[#53636D] leading-relaxed">
+        Você pode comparar modelos, compartilhar resultados e avisar sobre erros sem criar conta, sem informar e-mail e sem ser seguido por anúncios depois.
+      </p>
+    </div>
+
+    <!-- CAMADA 1: Linguagem natural acessível -->
+    <section class="space-y-6 text-sm text-[#2D404C] leading-relaxed">
+      <div class="bg-white border border-[#DCE4E0] rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-bold text-[#142B39]">1. Não pedimos dados pessoais</h2>
+        <p>
+          Não exigimos cadastro, nome, CPF, telefone ou endereço. Toda a simulação acontece diretamente no seu navegador, e você não precisa aceitar cookies de publicidade para usar a ferramenta.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#DCE4E0] rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-bold text-[#142B39]">2. O que vai dentro de um link compartilhado</h2>
+        <p>
+          Quando você clica em <strong>Copiar link</strong>, o endereço criado guarda apenas os números da sua simulação (horas por dia, dias por mês, meses por ano, valor do kWh e modo escolhido). Nenhuma informação pessoal entra na URL.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#DCE4E0] rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-bold text-[#142B39]">3. Diferença entre este protótipo local e a versão futura em produção</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Neste protótipo local:</strong> nenhum dado sai do seu computador. Os eventos de uso ficam apenas na memória temporária do navegador para testes técnicos e desaparecem ao recarregar a página. Links para lojas estão desativados.
+          </li>
+          <li>
+            <strong>Na futura versão publicada:</strong> poderemos registrar métricas agregadas e anônimas (sem cookies de rastreamento) para saber se a calculadora está sendo útil. Se você clicar voluntariamente em um link para uma loja externa, essa loja aplicará a própria política de privacidade e cookies dela.
+          </li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl bg-[#FFF8EB] border border-[#F3D5A5] p-5 space-y-1.5 text-xs sm:text-sm text-[#9A4D09]">
+        <h2 class="font-bold">Nota sobre a LGPD (Lei nº 13.709/2018)</h2>
+        <p class="leading-relaxed">
+          Nosso projeto adota minimização de dados desde a concepção (sem cookies invasivos e sem coleta de dados pessoais na calculadora). Porém, a ausência de cookies, por si só, não equivale a conformidade jurídica integral com a LGPD: antes de qualquer lançamento público, serão publicados a identificação do controlador, o canal oficial de atendimento ao titular e a revisão jurídica completa.
+        </p>
+      </div>
+    </section>
+
+    <!-- CAMADA 2: Detalhes técnicos complementares -->
+    <section class="pt-4 border-t border-[#DCE4E0]">
+      <details class="group bg-white border border-[#DCE4E0] rounded-2xl p-5">
+        <summary class="cursor-pointer font-bold text-sm text-[#142B39] list-none flex items-center justify-between gap-4 min-h-[44px]">
+          <span>Detalhes técnicos: eventos anônimos e parâmetros de URL</span>
+          <span class="text-xs font-mono text-[#0F5C52] group-open:hidden">Expandir +</span>
+          <span class="text-xs font-mono text-[#53636D] hidden group-open:inline">Recolher −</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-[#EFF3F0] space-y-3 text-xs text-[#2D404C] leading-relaxed">
+          <p>
+            Para fins de medição mínima de utilidade (sem fingerprinting e sem identificadores de usuário), a arquitetura prevê exclusivamente 7 eventos anônimos:
+          </p>
+          <p class="font-mono bg-[#F8F9F6] border border-[#DCE4E0] rounded-xl p-3 text-[11px] leading-relaxed">
+            tool_viewed · simulation_started · simulation_completed · share_initiated · share_visit_received · commercial_click · error_reported
+          </p>
+          <p>
+            Parâmetros aceitos na URL de compartilhamento: <span class="font-mono">v, modo, h, d, m, t, inst, anos, parc, juros, antigo, ref</span>. Todos passam por sanitização estrita de tipo e faixa numérica.
+          </p>
+        </div>
+      </details>
+    </section>
+  </article>
+</Layout>
