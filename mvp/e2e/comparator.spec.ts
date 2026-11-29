@@ -55,7 +55,7 @@ test.describe('Jornadas críticas E2E e Acessibilidade — Lucidra MVP 01', () =
     await expect(page.getByText('Registro oficial Inmetro (histórico)')).toBeVisible();
   });
 
-  test('Jornada 4: Mobile (390x844), zero overflow horizontal e acessibilidade básica', async ({ page }) => {
+  test('Jornada 4: Mobile (390x844), menu compacto expansível, zero overflow horizontal e acessibilidade', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
 
     for (const route of ['/', '/ar-condicionado/custo-real', '/metodologia', '/privacidade']) {
@@ -70,7 +70,28 @@ test.describe('Jornadas críticas E2E e Acessibilidade — Lucidra MVP 01', () =
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('h1')).toHaveCount(1);
 
-      // Skip link acessível no primeiro Tab
+      // Cabeçalho mobile compacto (<= 72px fechado) e menu expansível acessível
+      const headerHeight = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
+      expect(headerHeight, `Header mobile muito alto em ${route}`).toBeLessThanOrEqual(72);
+
+      const menuBtn = page.locator('#mobile-menu-toggle');
+      await expect(menuBtn).toBeVisible();
+      await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+      await expect(page.locator('#mobile-nav-menu')).toBeHidden();
+
+      await menuBtn.click();
+      await expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('#mobile-nav-menu')).toBeVisible();
+
+      // Fecha com Escape e devolve foco ao botão
+      await page.keyboard.press('Escape');
+      await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+      await expect(page.locator('#mobile-nav-menu')).toBeHidden();
+      const focusReturned = await page.evaluate(() => document.activeElement?.id === 'mobile-menu-toggle');
+      expect(focusReturned).toBe(true);
+
+      // Skip link acessível no primeiro Tab após reload
+      await page.reload();
       await page.keyboard.press('Tab');
       const skipFocused = await page.evaluate(
         () => document.activeElement?.getAttribute('href') === '#conteudo-principal'
