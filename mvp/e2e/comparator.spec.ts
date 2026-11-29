@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Jornadas críticas E2E e Acessibilidade — Critério MVP 01', () => {
+test.describe('Jornadas críticas E2E e Acessibilidade — Lucidra MVP 01', () => {
   test('Jornada 1: Compra nova, filtros (18k + Quente/Frio) e procedência de preços', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));

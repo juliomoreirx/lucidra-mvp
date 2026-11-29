@@ -1,7 +1,7 @@
 {
-  "name": "criterio-mvp01",
+  "name": "lucidra-mvp01",
   "version": "0.1.0",
-  "description": "Protótipo local navegável do MVP 01 — Plataforma independente de inteligência de consumo (Vertical 01: Ar-Condicionado 12.000 BTU)",
+  "description": "Lucidra — Plataforma independente de inteligência de consumo (Vertical 01: Ar-Condicionado Split)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

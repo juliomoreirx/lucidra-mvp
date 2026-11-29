@@ -53,7 +53,7 @@
   }
 
   /* Sliders acessíveis com área de toque confortável (>= 36px altura, thumb 22px) */
-  input[type="range"].criterio-range {
+  input[type="range"].lucidra-range {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
@@ -62,13 +62,13 @@
     cursor: pointer;
   }
 
-  input[type="range"].criterio-range::-webkit-slider-runnable-track {
+  input[type="range"].lucidra-range::-webkit-slider-runnable-track {
     height: 6px;
     border-radius: 9999px;
     background: #dce4e0;
   }
 
-  input[type="range"].criterio-range::-webkit-slider-thumb {
+  input[type="range"].lucidra-range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 22px;
@@ -81,18 +81,18 @@
     transition: transform 0.12s ease, background-color 0.12s ease;
   }
 
-  input[type="range"].criterio-range:hover::-webkit-slider-thumb {
+  input[type="range"].lucidra-range:hover::-webkit-slider-thumb {
     background: #0f5c52;
     transform: scale(1.06);
   }
 
-  input[type="range"].criterio-range::-moz-range-track {
+  input[type="range"].lucidra-range::-moz-range-track {
     height: 6px;
     border-radius: 9999px;
     background: #dce4e0;
   }
 
-  input[type="range"].criterio-range::-moz-range-thumb {
+  input[type="range"].lucidra-range::-moz-range-thumb {
     width: 22px;
     height: 22px;
     border-radius: 9999px;

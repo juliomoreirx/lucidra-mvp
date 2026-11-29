@@ -32,7 +32,7 @@ export function trackEvent(
   };
   localLog.push(evt);
   if (typeof window !== 'undefined') {
-    (window as unknown as { __criterioTelemetry?: TelemetryEvent[] }).__criterioTelemetry = localLog;
+    (window as unknown as { __lucidraTelemetry?: TelemetryEvent[] }).__lucidraTelemetry = localLog;
     // Envio opcional para /api/event somente quando explicitamente habilitado em produção
     const enableApi =
       (import.meta as unknown as { env?: Record<string, string> }).env?.PUBLIC_ENABLE_API === 'true';

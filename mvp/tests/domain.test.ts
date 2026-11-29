@@ -196,7 +196,7 @@ describe('Motor determinístico generalizado e preços opcionais (ADR-010)', () 
     expect(bundle12k.totalCompatibleCount).toBe(models12k.length);
     expect(bundle12k.pricedCount).toBeLessThan(bundle12k.totalCompatibleCount);
 
-    const summary = buildWhatsappSummary(bundle12k, DEFAULT_USAGE_PROFILE, 'https://criterio.exemplo.br/x');
+    const summary = buildWhatsappSummary(bundle12k, DEFAULT_USAGE_PROFILE, 'https://lucidra.com.br/x');
     expect(summary).toContain('/mês de uso');
     expect(summary).toContain('média anualizada');
   });
@@ -338,7 +338,7 @@ describe('URL compartilhável, retrocompatibilidade v1.0 e segurança contra fuz
     expect(fuzzed.profile.pinnedModelIds).toEqual(['ok-1']);
 
     const bundle = buildRecommendations(original8Models, DEFAULT_USAGE_PROFILE);
-    const summary = buildWhatsappSummary(bundle, DEFAULT_USAGE_PROFILE, 'https://criterio.exemplo.br/x');
+    const summary = buildWhatsappSummary(bundle, DEFAULT_USAGE_PROFILE, 'https://lucidra.com.br/x');
     expect(summary).toContain('2.080h/ano');
     expect(summary).toContain('não é medição real');
   });

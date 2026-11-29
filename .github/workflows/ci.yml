@@ -1,4 +1,4 @@
-name: CI — Critério MVP 01
+name: CI — Lucidra MVP 01
 
 on:
   push:

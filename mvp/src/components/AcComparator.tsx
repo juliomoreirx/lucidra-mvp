@@ -1091,7 +1091,7 @@ export default function AcComparator({ manifest, initialModels }: AcComparatorPr
                 value={profile.hoursPerDay}
                 onChange={(e) => updateProfile({ hoursPerDay: Number(e.target.value) })}
                 aria-label="Ajustar horas por dia"
-                className="criterio-range"
+                className="lucidra-range"
               />
             </label>
 
@@ -1117,7 +1117,7 @@ export default function AcComparator({ manifest, initialModels }: AcComparatorPr
                 value={profile.daysPerMonth}
                 onChange={(e) => updateProfile({ daysPerMonth: Number(e.target.value) })}
                 aria-label="Ajustar dias por mês"
-                className="criterio-range"
+                className="lucidra-range"
               />
             </label>
 
@@ -1143,7 +1143,7 @@ export default function AcComparator({ manifest, initialModels }: AcComparatorPr
                 value={profile.monthsPerYear}
                 onChange={(e) => updateProfile({ monthsPerYear: Number(e.target.value) })}
                 aria-label="Ajustar meses por ano"
-                className="criterio-range"
+                className="lucidra-range"
               />
             </label>
 

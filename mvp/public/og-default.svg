@@ -1,27 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Critério — O preço na loja é só o começo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Lucidra — Descubra o valor real.">
+  <title>Lucidra — Descubra o valor real.</title>
   <rect width="1200" height="630" fill="#F8F9F6" />
-  <rect x="0" y="0" width="1200" height="8" fill="#142B39" />
-  <g transform="translate(88, 92)">
-    <rect x="0" y="0" width="44" height="44" rx="10" fill="#142B39" />
-    <circle cx="20" cy="20" r="8" fill="none" stroke="#F8F9F6" stroke-width="2.5" />
-    <path d="M26 26l6 6" stroke="#167568" stroke-width="3" stroke-linecap="round" />
-    <text x="60" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#142B39">critério</text>
+  <rect x="0" y="0" width="1200" height="10" fill="#167568" />
 
-    <text x="0" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" fill="#142B39">O preço na loja é só o começo.</text>
-    <text x="0" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="600" fill="#167568">Veja o impacto mensal e o custo real em 5 anos.</text>
+  <!-- Card editorial à direita -->
+  <rect x="816" y="84" width="308" height="462" rx="24" fill="#142B39" />
+  <rect x="850" y="128" width="112" height="8" rx="4" fill="#28B5A0" />
+  <text x="850" y="178" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="16" font-weight="600" fill="#F8F9F6" fill-opacity="0.72">CUSTO REAL · 5 ANOS</text>
+  <rect x="850" y="206" width="240" height="64" rx="14" fill="#F8F9F6" fill-opacity="0.08" />
+  <text x="870" y="247" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="26" font-weight="700" fill="#28B5A0">R$ 89/mês</text>
+  <rect x="850" y="294" width="240" height="14" rx="7" fill="#167568" />
+  <rect x="850" y="322" width="184" height="14" rx="7" fill="#F8F9F6" fill-opacity="0.22" />
+  <rect x="850" y="350" width="212" height="14" rx="7" fill="#F8F9F6" fill-opacity="0.14" />
+  <text x="850" y="446" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="15" fill="#F8F9F6" fill-opacity="0.72">DADOS OFICIAIS</text>
+  <text x="850" y="476" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="15" fill="#F8F9F6" fill-opacity="0.72">METODOLOGIA ABERTA</text>
+  <text x="850" y="506" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="15" fill="#F8F9F6" fill-opacity="0.72">ZERO CONFLITO</text>
 
-    <text x="0" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#4B5C66">Compare preço, instalação e conta de luz estimada para ar-condicionado</text>
-    <text x="0" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#4B5C66">Split (9.000 a 30.000+ BTU) com dados oficiais do Inmetro — sem ranking pago.</text>
+  <!-- Bloco principal esquerdo -->
+  <rect x="84" y="96" width="296" height="38" rx="19" fill="#167568" fill-opacity="0.12" />
+  <text x="106" y="121" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="0.06em" fill="#167568">INTELIGÊNCIA DE CONSUMO</text>
 
-    <g transform="translate(0, 404)">
-      <rect x="0" y="0" width="310" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
-      <text x="22" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#142B39">1.526 modelos Inmetro</text>
-
-      <rect x="332" y="0" width="310" height="54" rx="10" fill="#E6F2EF" stroke="#B8D8D0" stroke-width="1.5" />
-      <text x="354" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#0F5C52">Cenários -15% a +25%</text>
-
-      <rect x="664" y="0" width="310" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
-      <text x="686" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#142B39">Gratuito · Sem cadastro</text>
-    </g>
+  <!-- Wordmark vetorial puro (independente de fontes externas) -->
+  <g transform="translate(84, 248) scale(2.08)">
+    <path d="M9.43 0L2.53 0L2.53-34.82L9.43-34.82 M21.90 0.55Q17.30 0.55 14.84-2.32Q12.37-5.20 12.37-9.89L12.37-25.12L19.27-25.12L19.27-10.44Q19.27-8.28 20.56-6.97Q21.85-5.66 23.87-5.66Q25.90-5.66 27.19-6.97Q28.47-8.28 28.47-10.44L28.47-25.12L35.37-25.12L35.37 0L28.93 0L28.93-3.08Q27.97-1.24 26.13-0.34Q24.29 0.55 21.90 0.55 M51.15 0.55Q47.38 0.55 44.37-1.17Q41.35-2.90 39.58-5.89Q37.81-8.88 37.81-12.60Q37.81-16.33 39.56-19.30Q41.31-22.26 44.34-23.97Q47.38-25.67 51.15-25.67Q53.96-25.67 56.35-24.70Q58.74-23.74 60.44-22.01Q62.15-20.29 62.88-17.94L56.90-15.36Q56.26-17.25 54.72-18.35Q53.18-19.46 51.15-19.46Q48.44-19.46 46.69-17.53Q44.94-15.59 44.94-12.56Q44.94-9.52 46.69-7.59Q48.44-5.66 51.15-5.66Q53.22-5.66 54.74-6.76Q56.26-7.87 56.90-9.75L62.88-7.13Q62.19-4.92 60.49-3.17Q58.79-1.43 56.40-0.44Q54 0.55 51.15 0.55 M72.22-27.37L65.32-27.37L65.32-34.27L72.22-34.27L72.22-27.37M72.22 0L65.32 0L65.32-25.12L72.22-25.12 M87.49 0.55Q83.81 0.55 80.91-1.20Q78.02-2.94 76.34-5.93Q74.66-8.92 74.66-12.56Q74.66-16.24 76.36-19.20Q78.06-22.17 80.96-23.92Q83.86-25.67 87.45-25.67Q92-25.67 94.67-23L94.67-34.82L101.57-34.82L101.57 0L95.13 0L95.13-2.39Q93.79-0.97 91.79-0.21Q89.79 0.55 87.49 0.55M88.32-5.66Q91.13-5.66 92.90-7.57Q94.67-9.48 94.67-12.56Q94.67-15.59 92.90-17.53Q91.13-19.46 88.32-19.46Q85.47-19.46 83.63-17.50Q81.79-15.55 81.79-12.56Q81.79-9.52 83.63-7.59Q85.47-5.66 88.32-5.66 M111.92 0L105.02 0L105.02-25.12L111.46-25.12L111.46-21.34Q112.42-23.69 114.19-24.54Q115.97-25.39 118.27-25.39L119.74-25.39L119.74-19.41L117.58-19.41Q115.05-19.41 113.48-17.87Q111.92-16.33 111.92-13.52 M128.94 0.55Q124.89 0.55 122.52-1.38Q120.15-3.31 120.15-6.72Q120.15-9.89 122.36-11.96Q124.57-14.03 129.08-14.77L136.02-15.87L136.02-16.56Q136.02-17.99 134.90-18.95Q133.77-19.92 131.84-19.92Q130-19.92 128.59-18.91Q127.19-17.89 126.55-16.24L121.03-18.86Q122.13-21.99 125.14-23.83Q128.16-25.67 132.16-25.67Q135.33-25.67 137.77-24.52Q140.21-23.37 141.56-21.32Q142.92-19.27 142.92-16.56L142.92 0L136.48 0L136.48-2.35Q133.63 0.55 128.94 0.55M127.28-6.95Q127.28-5.80 128.16-5.15Q129.03-4.51 130.32-4.51Q132.89-4.51 134.46-6.12Q136.02-7.73 136.02-10.03L136.02-10.81L130.32-9.80Q128.85-9.52 128.06-8.86Q127.28-8.19 127.28-6.95" fill="#142B39" />
+    <path d="M157.64 0L150.74 0L150.74-6.90L157.64-6.90" fill="#167568" />
   </g>
+
+  <text x="84" y="326" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.02em" fill="#142B39">Descubra o valor real.</text>
+  <text x="84" y="384" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="400" fill="#142B39" fill-opacity="0.76">Plataforma independente de inteligência de consumo.</text>
+  <text x="84" y="418" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="400" fill="#142B39" fill-opacity="0.76">Dados complexos traduzidos em decisões simples.</text>
+
+  <line x1="84" y1="484" x2="740" y2="484" stroke="#142B39" stroke-opacity="0.14" stroke-width="1.5" />
+  <text x="84" y="532" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="22" font-weight="600" fill="#167568">lucidra.com.br</text>
 </svg>

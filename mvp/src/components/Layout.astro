@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { BRAND } from '../config/brand';
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ const {
   allowQueryNoIndex = false,
 } = Astro.props;
 
-const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? 'https://criterio.exemplo.br').replace(/\/$/, '');
+const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? BRAND.defaultSiteUrl).replace(/\/$/, '');
 const appEnv = import.meta.env.PUBLIC_APP_ENV ?? 'development';
 const isPreviewEnv = appEnv === 'preview';
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
@@ -38,23 +39,26 @@ const navLinks = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={BRAND.faviconPath} />
+    <link rel="apple-touch-icon" href={BRAND.assets.appIcon} />
+    <meta name="theme-color" content={BRAND.colors.ink} />
 
     <!-- Open Graph estático (PNG 1200x630 compatível com WhatsApp, X, Facebook e LinkedIn) -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Critério" />
+    <meta property="og:locale" content={BRAND.locale} />
+    <meta property="og:site_name" content={BRAND.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${siteUrl}/og-default.png`} />
+    <meta property="og:image" content={`${siteUrl}${BRAND.ogImagePath}`} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Critério — O preço na loja é só o começo. Compare o custo real em 5 anos." />
+    <meta property="og:image:alt" content={BRAND.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${siteUrl}/og-default.png`} />
+    <meta name="twitter:image" content={`${siteUrl}${BRAND.ogImagePath}`} />
 
     <!-- Tipografia editorial -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,18 +102,15 @@ const navLinks = [
 
     <header class="bg-[#F8F9F6]/90 backdrop-blur-md border-b border-[#DCE4E0] sticky top-0 z-30">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-        <!-- Identidade tipográfica própria (Território Critério / Lupa) -->
-        <a href="/" class="flex items-center gap-2.5 group py-1" aria-label="Critério — Página inicial">
-          <span
-            class="w-8 h-8 rounded-lg bg-[#142B39] text-[#F8F9F6] flex items-center justify-center shadow-xs group-hover:bg-[#0E1F2A] transition-colors"
-            aria-hidden="true"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.2" />
-              <path d="M15.2 15.2L20 20" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="font-bold text-lg tracking-[-0.03em] text-[#142B39]">critério</span>
+        <!-- Identidade vetorial Lucidra (SVG independente de fontes externas) -->
+        <a href="/" class="flex items-center gap-2 group py-1" aria-label={`${BRAND.name} — Página inicial`}>
+          <img
+            src={BRAND.assets.logoLight}
+            alt={BRAND.name}
+            width="108"
+            height="31"
+            class="h-[26px] w-auto block transition-opacity group-hover:opacity-85"
+          />
         </a>
 
         <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-0.5 sm:gap-1.5">
@@ -146,19 +147,16 @@ const navLinks = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div class="space-y-3">
             <div class="flex items-center gap-2">
-              <span
-                class="w-6 h-6 rounded-md bg-[#142B39] text-[#F8F9F6] flex items-center justify-center"
-                aria-hidden="true"
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                  <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.4" />
-                  <path d="M15.2 15.2L20 20" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" />
-                </svg>
-              </span>
-              <span class="font-bold text-base tracking-[-0.03em] text-[#142B39]">critério</span>
+              <img
+                src={BRAND.assets.logoLight}
+                alt={BRAND.name}
+                width="92"
+                height="27"
+                class="h-[22px] w-auto block"
+              />
             </div>
             <p class="text-[#53636D] leading-relaxed text-xs">
-              Ferramenta independente para ajudar você a enxergar quanto um produto custa de verdade antes de comprar ou trocar.
+              {BRAND.slogan} {BRAND.positioning} para ajudar você a enxergar quanto um produto custa de verdade antes de comprar ou trocar.
             </p>
           </div>
 

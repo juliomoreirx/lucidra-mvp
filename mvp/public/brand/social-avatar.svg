@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Lucidra Social Avatar">
+  <title>Lucidra — Avatar para Redes Sociais (1080x1080)</title>
+  <rect width="1080" height="1080" fill="#142B39" />
+  <!-- Guia sutil de enquadramento circular -->
+  <circle cx="540" cy="540" r="468" fill="none" stroke="#F8F9F6" stroke-opacity="0.07" stroke-width="3" />
+  <!-- Monograma l. centralizado com zona de segurança para recorte circular -->
+  <rect x="372" y="294" width="122" height="492" rx="61" fill="#F8F9F6" />
+  <circle cx="648" cy="706" r="82" fill="#167568" />
+  <circle cx="648" cy="706" r="82" fill="none" stroke="#28B5A0" stroke-opacity="0.35" stroke-width="6" />
+</svg>

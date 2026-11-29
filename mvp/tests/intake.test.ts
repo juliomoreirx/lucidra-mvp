@@ -15,8 +15,8 @@ describe('Endpoints mínimos de produção — Telemetria e Reporte R06 (intake)
         name: 'simulation_completed',
         payload: { mode: 'novo', btu_bucket: '12k', has_price: true },
       }),
-      origin: 'https://criterio.exemplo.br',
-      allowedOrigins: ['https://criterio.exemplo.br'],
+      origin: 'https://lucidra.com.br',
+      allowedOrigins: ['https://lucidra.com.br'],
       store,
     });
 
@@ -45,7 +45,7 @@ describe('Endpoints mínimos de produção — Telemetria e Reporte R06 (intake)
     const badOrigin = await handleTelemetryIntake({
       rawBody: JSON.stringify({ name: 'tool_viewed', payload: {} }),
       origin: 'https://evil.example',
-      allowedOrigins: ['https://criterio.exemplo.br'],
+      allowedOrigins: ['https://lucidra.com.br'],
       store,
     });
     expect(badOrigin.status).toBe(403);
