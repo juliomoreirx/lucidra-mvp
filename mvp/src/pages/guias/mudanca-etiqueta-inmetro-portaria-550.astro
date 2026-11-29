@@ -1,0 +1,94 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../components/Layout.astro';
+import type { SearchIndexEntry } from '../../domain/types';
+
+const index = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public', 'data', 'ac', 'search-index.json'), 'utf8')
+) as SearchIndexEntry[];
+
+const totalModels = index.length;
+const idrsA = index.filter((m) => m.idrs >= 7.0).length;
+const idrsB = index.filter((m) => m.idrs >= 6.0 && m.idrs < 7.0).length;
+const idrsSub6 = index.filter((m) => m.idrs < 6.0).length;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Mudou a etiqueta do Inmetro: por que muitos aparelhos Classe A agora são Classe B ou inferior',
+  datePublished: '2026-11-28',
+  dateModified: '2026-11-28',
+  inLanguage: 'pt-BR',
+};
+---
+
+<Layout
+  title="Mudou a etiqueta do Inmetro (Portaria 550/2026): entenda o IDRS | Critério"
+  description="Entenda por que aparelhos vendidos legalmente como Classe A na transição podem corresponder à Classe B ou inferior na régua vigente do Inmetro."
+  canonicalPath="/guias/mudanca-etiqueta-inmetro-portaria-550"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleJsonLd)} />
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-8">
+    <div class="space-y-3 border-b border-[#DCE4E0] pb-6">
+      <nav aria-label="Caminho" class="flex items-center gap-2 text-xs text-[#4B5C66]">
+        <a href="/guias" class="hover:text-[#142B39] underline-offset-2 hover:underline">Guias</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#142B39] font-medium">Etiqueta Inmetro</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#142B39] leading-tight">
+        Mudou a régua do Inmetro: por que muitos “Classe A” agora são Classe B ou inferior
+      </h1>
+      <p class="text-base text-[#4B5C66] leading-relaxed">
+        <strong>Resposta direta:</strong> a <strong>Portaria Inmetro nº 550/2026</strong> (que revogou a Portaria nº 269/2021) elevou a exigência de eficiência. Hoje, para ser Classe A em Split Hi-Wall, o aparelho precisa de <strong>IDRS ≥ 7,00 Wh/Wh</strong> (antes bastava 5,50). Modelos certificados na regra anterior continuam podendo ser vendidos legalmente no varejo até <strong>31/12/2027</strong>.
+      </p>
+    </div>
+
+    <section class="space-y-4 text-sm sm:text-base text-[#2D404C] leading-relaxed">
+      <h2 class="text-xl font-bold text-[#142B39]">O retrato real dos {totalModels.toLocaleString('pt-BR')} Split Hi-Wall vigentes</h2>
+      <p>
+        Auditamos todos os registros ativos e incluídos com dados íntegros na tabela oficial do PBE Inmetro:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
+        <div class="bg-[#E6F2EF] border border-[#C6E3DC] rounded-xl p-4">
+          <span class="block text-xs text-[#0F5C52] font-sans font-semibold">Classe A atual (IDRS ≥ 7,00)</span>
+          <span class="text-2xl font-bold text-[#142B39] tabular-nums">{idrsA}</span>
+          <span class="block text-xs text-[#4B5C66]">{Math.round((idrsA / totalModels) * 100)}% dos modelos</span>
+        </div>
+        <div class="bg-white border border-[#DCE4E0] rounded-xl p-4">
+          <span class="block text-xs text-[#4B5C66] font-sans font-semibold">Classe B atual (6,00 a 6,99)</span>
+          <span class="text-2xl font-bold text-[#142B39] tabular-nums">{idrsB}</span>
+          <span class="block text-xs text-[#4B5C66]">{Math.round((idrsB / totalModels) * 100)}% dos modelos</span>
+        </div>
+        <div class="bg-[#FFF8EB] border border-[#F3D5A5] rounded-xl p-4">
+          <span class="block text-xs text-[#9A4D09] font-sans font-semibold">Abaixo do piso B (&lt; 6,00)</span>
+          <span class="text-2xl font-bold text-[#9A4D09] tabular-nums">{idrsSub6}</span>
+          <span class="block text-xs text-[#9A4D09]">{Math.round((idrsSub6 / totalModels) * 100)}% dos modelos</span>
+        </div>
+      </div>
+
+      <h2 class="text-xl font-bold text-[#142B39] pt-2">Como isso afeta o seu bolso na prática?</h2>
+      <p>
+        Dois aparelhos anunciados na mesma loja como “Classe A” podem ter consumos muito diferentes: um com <strong>IDRS 5,50</strong> (~508 kWh/ano em 12.000 BTU) gasta cerca de <strong>33% mais energia</strong> do que um com <strong>IDRS 7,62</strong> (~382 kWh/ano). Por isso, em vez de olhar só a letra, confira sempre o <strong>IDRS</strong> e o <strong>consumo anual em kWh/ano</strong>.
+      </p>
+
+      <div class="rounded-2xl bg-[#FFF8EB] border border-[#F3D5A5] p-4 text-xs sm:text-sm text-[#9A4D09]">
+        <strong>Rigor normativo:</strong> modelos certificados na regra anterior são 100% regulares durante o escoamento de estoque no varejo (até 31/12/2027). Para aparelhos com IDRS abaixo de 6,00, não exibimos letra recalculada (C a F) até conferência direta do Anexo I consolidado da Portaria nº 550/2026.
+      </div>
+    </section>
+
+    <div class="rounded-2xl bg-[#142B39] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-bold text-base">Consulte o IDRS e o gasto mensal do modelo que você viu na loja</p>
+        <p class="text-xs text-[#CBD5D0]">Pesquise pelo código da evaporadora entre {totalModels.toLocaleString('pt-BR')} modelos oficiais.</p>
+      </div>
+      <a
+        href="/ar-condicionado/custo-real"
+        class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#167568] hover:bg-[#126257] text-white text-sm font-semibold min-h-[44px]"
+      >
+        Consultar no comparador →
+      </a>
+    </div>
+  </article>
+</Layout>

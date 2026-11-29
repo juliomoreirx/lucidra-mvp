@@ -1,15 +1,21 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../components/Layout.astro';
 import AcComparator from '../../components/AcComparator';
-import catalogData from '../../data/ac_12k.json';
-import type { AcCatalog } from '../../domain/types';
+import type { AcModelRecord, CatalogManifest } from '../../domain/types';
 
-const catalog = catalogData as unknown as AcCatalog;
+// Carrega apenas o manifesto + modelos com preço comercial de 12k no SSR inicial
+// (garantindo HTML inicial enxuto; as partições completas são carregadas sob demanda)
+const dataDir = path.resolve(process.cwd(), 'public', 'data', 'ac');
+const manifest = JSON.parse(fs.readFileSync(path.join(dataDir, 'manifest.json'), 'utf8')) as CatalogManifest;
+const split12k = JSON.parse(fs.readFileSync(path.join(dataDir, 'split-12k.json'), 'utf8')) as AcModelRecord[];
+const initialPriced12k = split12k.filter((m) => m.preco_referencia_brl !== null);
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Comparador de Custo Real de Ar-Condicionado 12.000 BTU — Critério',
+  name: 'Comparador de Custo Real de Ar-Condicionado — Critério',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web',
   offers: {
@@ -18,36 +24,37 @@ const softwareJsonLd = {
     priceCurrency: 'BRL',
   },
   description:
-    'Calculadora independente de Custo Total de Posse (TCO) e análise de substituição para ar-condicionado 12.000 BTU com base nos dados oficiais do Inmetro (PBE/IDRS).',
+    'Calculadora independente de Custo Total de Posse (TCO) e análise de substituição para ar-condicionado Split Hi-Wall (9.000 a 30.000+ BTU) com base nos dados oficiais do Inmetro (PBE/IDRS).',
 };
 ---
 
 <Layout
-  title="Comparador de Ar-Condicionado 12.000 BTU — Custo Real | Critério"
-  description="Descubra qual ar-condicionado 12.000 BTU pesa menos no seu bolso em 5 anos, somando aparelho, instalação e conta de luz estimada com dados oficiais do Inmetro."
+  title="Comparador de Ar-Condicionado — Custo Real em 5 Anos | Critério"
+  description="Compare gratuitamente e sem cadastro mais de 1.500 modelos oficiais de ar-condicionado Split (9.000 a 30.000+ BTU) com dados do Inmetro PBE/IDRS."
   canonicalPath="/ar-condicionado/custo-real"
   allowQueryNoIndex={true}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(softwareJsonLd)} />
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-10">
-    <div class="mb-7 space-y-2 max-w-2xl">
+    <div class="mb-7 space-y-2 max-w-3xl">
       <nav aria-label="Caminho da página" class="flex items-center gap-2 text-xs text-[#53636D]">
         <a href="/" class="hover:text-[#142B39] underline-offset-2 hover:underline inline-flex items-center min-h-[32px]">Início</a>
         <span aria-hidden="true">/</span>
-        <span class="text-[#142B39] font-medium">Ar-condicionado 12.000 BTU</span>
+        <span class="text-[#142B39] font-medium">Comparador de Ar-Condicionado</span>
       </nav>
 
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#142B39] leading-[1.12]">
-        Quanto custa de verdade um ar-condicionado 12.000 BTU?
+        Quanto custa de verdade um ar-condicionado?
       </h1>
 
       <p class="text-sm sm:text-base text-[#4B5C66] leading-relaxed">
-        Ferramenta gratuita e sem cadastro. Ajuste seu tempo de uso e veja o custo total estimado em 5 anos entre 8 modelos conferidos na tabela oficial do Inmetro (220V, Só Frio, gás R-32).
+        Ferramenta gratuita e sem cadastro. Escolha a capacidade ou pesquise o código exato entre{' '}
+        <strong>{manifest.total_models.toLocaleString('pt-BR')} modelos Split Hi-Wall</strong> da tabela oficial do Inmetro (9.000 a 30.000+ BTU).
       </p>
     </div>
 
-    <AcComparator client:load catalog={catalog} />
+    <AcComparator client:load manifest={manifest} initialModels={initialPriced12k} />
 
     <noscript>
       <div class="mt-6 rounded-2xl border border-[#DCE4E0] bg-white p-5 text-sm text-[#2D404C]">

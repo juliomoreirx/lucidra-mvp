@@ -8,20 +8,20 @@
     <text x="60" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#142B39">critério</text>
 
     <text x="0" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" fill="#142B39">O preço na loja é só o começo.</text>
-    <text x="0" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="600" fill="#167568">Descubra o custo real em 5 anos.</text>
+    <text x="0" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="600" fill="#167568">Veja o impacto mensal e o custo real em 5 anos.</text>
 
-    <text x="0" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#53636D">Compare preço, instalação e conta de luz estimada para ar-condicionado</text>
-    <text x="0" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#53636D">12.000 BTU com dados oficiais do Inmetro — sem ranking pago.</text>
+    <text x="0" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#4B5C66">Compare preço, instalação e conta de luz estimada para ar-condicionado</text>
+    <text x="0" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#4B5C66">Split (9.000 a 30.000+ BTU) com dados oficiais do Inmetro — sem ranking pago.</text>
 
     <g transform="translate(0, 404)">
-      <rect x="0" y="0" width="290" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
-      <text x="20" y="34" font-family="monospace" font-size="19" font-weight="600" fill="#142B39">Dados oficiais Inmetro</text>
+      <rect x="0" y="0" width="310" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
+      <text x="22" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#142B39">1.526 modelos Inmetro</text>
 
-      <rect x="312" y="0" width="290" height="54" rx="10" fill="#E6F2EF" stroke="#B8D8D0" stroke-width="1.5" />
-      <text x="332" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#0F5C52">Variação de consumo -15% a +25%</text>
+      <rect x="332" y="0" width="310" height="54" rx="10" fill="#E6F2EF" stroke="#B8D8D0" stroke-width="1.5" />
+      <text x="354" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#0F5C52">Cenários -15% a +25%</text>
 
-      <rect x="624" y="0" width="290" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
-      <text x="644" y="34" font-family="monospace" font-size="19" font-weight="600" fill="#142B39">100% independente</text>
+      <rect x="664" y="0" width="310" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" />
+      <text x="686" y="34" font-family="monospace" font-size="18" font-weight="600" fill="#142B39">Gratuito · Sem cadastro</text>
     </g>
   </g>
 </svg>

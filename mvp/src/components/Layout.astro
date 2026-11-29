@@ -15,13 +15,16 @@ const {
   allowQueryNoIndex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://criterio.exemplo.br';
+const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? 'https://criterio.exemplo.br').replace(/\/$/, '');
+const appEnv = import.meta.env.PUBLIC_APP_ENV ?? 'development';
+const isPreviewEnv = appEnv === 'preview';
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { href: '/', label: 'Início' },
   { href: '/ar-condicionado/custo-real', label: 'Comparador' },
+  { href: '/guias', label: 'Guias' },
   { href: '/metodologia', label: 'Metodologia' },
   { href: '/privacidade', label: 'Privacidade' },
 ];
@@ -36,17 +39,22 @@ const navLinks = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Open Graph estático -->
+    <!-- Open Graph estático (PNG 1200x630 compatível com WhatsApp, X, Facebook e LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Critério" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${siteUrl}/og-default.svg`} />
+    <meta property="og:image" content={`${siteUrl}/og-default.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Critério — O preço na loja é só o começo. Compare o custo real em 5 anos." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${siteUrl}/og-default.svg`} />
+    <meta name="twitter:image" content={`${siteUrl}/og-default.png`} />
 
     <!-- Tipografia editorial -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +64,8 @@ const navLinks = [
       rel="stylesheet"
     />
 
-    {allowQueryNoIndex && (
+    {isPreviewEnv && <meta name="robots" content="noindex, nofollow" />}
+    {allowQueryNoIndex && !isPreviewEnv && (
       <script is:inline>
         if (window.location.search && window.location.search.length > 1) {
           const meta = document.createElement('meta');
@@ -165,7 +174,7 @@ const navLinks = [
             <ul class="space-y-1 text-xs text-[#53636D]">
               <li>
                 <a href="/ar-condicionado/custo-real" class="hover:text-[#142B39] underline-offset-4 hover:underline inline-flex items-center min-h-[32px]">
-                  Comparador de ar-condicionado 12.000 BTU
+                  Comparador de ar-condicionado (Split)
                 </a>
               </li>
               <li>

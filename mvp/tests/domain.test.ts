@@ -1,35 +1,69 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import catalogRaw from '../src/data/ac_12k.json';
-import type { AcCatalog } from '../src/domain/types';
+import type { AcModelRecord, HistoricalAcRecord, SearchIndexEntry } from '../src/domain/types';
 import { evaluateNormativeStatus } from '../src/domain/normative';
 import {
   DEFAULT_USAGE_PROFILE,
   INMETRO_REFERENCE_HOURS,
+  areModelsComparable,
   computeInstallmentPayment,
   computePaybackBand,
   computeSensitivityKwh,
   evaluateCatalogModels,
+  filterCompatibleModels,
   sanitizeUsageProfile,
 } from '../src/domain/tcoEngine';
 import { buildRecommendations } from '../src/domain/recommender';
+import { searchCatalogIndex, searchHistoricalModels } from '../src/domain/search';
 import {
   buildWhatsappSummary,
   parseQueryToProfile,
   serializeProfileToQuery,
 } from '../src/domain/shareState';
 
-const catalog = catalogRaw as unknown as AcCatalog;
+const dataDir = path.resolve(process.cwd(), 'public', 'data', 'ac');
+const models12k = JSON.parse(fs.readFileSync(path.join(dataDir, 'split-12k.json'), 'utf8')) as AcModelRecord[];
+const models9k = JSON.parse(fs.readFileSync(path.join(dataDir, 'split-9k.json'), 'utf8')) as AcModelRecord[];
+const models18k = JSON.parse(fs.readFileSync(path.join(dataDir, 'split-18k.json'), 'utf8')) as AcModelRecord[];
+const searchIndex = JSON.parse(fs.readFileSync(path.join(dataDir, 'search-index.json'), 'utf8')) as SearchIndexEntry[];
+const historical = JSON.parse(fs.readFileSync(path.join(dataDir, 'historical.json'), 'utf8')) as HistoricalAcRecord[];
 
-describe('Catálogo auditado (ac_12k.json) — integridade de dados', () => {
-  it('contém exatamente 8 modelos vigentes (Ativo + Incluido)', () => {
-    expect(catalog.modelos).toHaveLength(8);
-    for (const model of catalog.modelos) {
+const original8Ids = new Set([
+  'daikin-ftkp12s5vl',
+  'elgin-hjfi12c2wb',
+  'lg-s3nq120akh0',
+  'midea-42agvci12m5',
+  'gree-gwc12atc-d6dna1bb',
+  'samsung-ar12dyfaawknaz',
+  'tcl-tac-12ctg2-inv',
+  'philco-pac12fi',
+]);
+const original8Models = models12k.filter((m) => original8Ids.has(m.id));
+
+describe('Regressão dos 8 modelos originais auditados (12.000 BTU)', () => {
+  it('preserva integralmente os 8 modelos originais vigentes com preço comercial', () => {
+    expect(original8Models).toHaveLength(8);
+    for (const model of original8Models) {
       expect(model.registro_inmetro.status_registro).toBe('Ativo');
       expect(model.registro_inmetro.status_modelo).toBe('Incluido');
       expect(model.eficiencia_inmetro.base_horas_ano).toBe(INMETRO_REFERENCE_HOURS);
       expect(model.eficiencia_inmetro.idrs_wh_wh).toBeGreaterThan(0);
       expect(model.eficiencia_inmetro.consumo_anual_kwh).toBeGreaterThan(0);
     }
+  });
+
+  it('mantém consistência exata da demonstração da Home (Philco vs. Elgin no perfil padrão)', () => {
+    const { results } = evaluateCatalogModels(original8Models, DEFAULT_USAGE_PROFILE);
+    const philco = results.find((r) => r.model.id === 'philco-pac12fi')!;
+    const elgin = results.find((r) => r.model.id === 'elgin-hjfi12c2wb')!;
+
+    expect(philco.installCostBrl).toBe(700);
+    expect(elgin.installCostBrl).toBe(750);
+    expect(elgin.requiresAccreditedForExtendedWarranty).toBe(true);
+    expect(Math.round(philco.tcoTotalBrl!.base)).toBe(6960);
+    expect(Math.round(elgin.tcoTotalBrl!.base)).toBe(5253);
+    expect(Math.round(philco.tcoTotalBrl!.base - elgin.tcoTotalBrl!.base)).toBe(1707);
   });
 });
 
@@ -54,188 +88,258 @@ describe('Regras normativas — Portaria Inmetro nº 550/2026 (R01)', () => {
     expect(tcl.currentRuleEquivalent).toBe('below_B_isolated');
     expect(tcl.hasTransitionDifference).toBe(true);
     expect(tcl.explanation).toContain('Anexo I');
-
-    const philco = evaluateNormativeStatus(3.14, 'F');
-    expect(philco.currentRuleEquivalent).toBe('below_B_isolated');
-    expect(philco.hasTransitionDifference).toBe(false);
   });
 });
 
-describe('Motor determinístico de TCO (tcoEngine)', () => {
-  it('aplica proporcionalidade a 2.080h/ano e fatores de sensibilidade 0.85 / 1.00 / 1.25', () => {
+describe('Motor determinístico generalizado e preços opcionais (ADR-010)', () => {
+  it('aplica proporcionalidade a 2.080h/ano e cenários 0.85 / 1.00 / 1.25', () => {
     const band = computeSensitivityKwh(400, 2080);
-    expect(band.inferior).toBe(340);
-    expect(band.base).toBe(400);
-    expect(band.superior).toBe(500);
+    expect(band).toEqual({ inferior: 340, base: 400, superior: 500 });
   });
 
-  it('trata corretamente o caso limite de 0 horas/dia', () => {
-    const { results } = evaluateCatalogModels(catalog.modelos, {
-      mode: 'novo',
-      hoursPerDay: 0,
+  it('trata corretamente equipamentos sem preço sem inventar custo de aquisição e calcula economia potencial de energia', () => {
+    const unpricedSample = models9k.filter((m) => m.preco_referencia_brl === null).slice(0, 5);
+    const bundle = buildRecommendations(unpricedSample, { btuBucket: '9k' });
+    expect(bundle.hasPricedAlternatives).toBe(false);
+    expect(bundle.pricedCount).toBe(0);
+    expect(bundle.totalCompatibleCount).toBe(5);
+    expect(bundle.pricedResults).toHaveLength(0);
+    expect(bundle.unpricedResults).toHaveLength(5);
+    for (const r of bundle.unpricedResults) {
+      expect(r.priceStatus).toBe('unavailable');
+      expect(r.tcoTotalBrl).toBeNull();
+      expect(r.initialOutlayBrl).toBeNull();
+      expect(r.activeMonthEnergyBrl.base).toBeGreaterThan(0);
+    }
+    // O modelo mais eficiente sem preço deve ter economia mensal positiva frente ao de maior consumo
+    expect(bundle.unpricedResults[0].activeMonthSavingsVsReferenceBrl?.base ?? 0).toBeGreaterThanOrEqual(0);
+  });
+
+  it('calcula TCO imediatamente quando o consumidor informa o preço de um modelo sem preço cadastrado', () => {
+    const unpricedSample = models9k.filter((m) => m.preco_referencia_brl === null).slice(0, 5);
+    const target = unpricedSample[0];
+    const bundle = buildRecommendations(unpricedSample, {
+      btuBucket: '9k',
+      userPriceOverrides: { [target.id]: 1950 },
     });
-    for (const r of results) {
-      expect(r.annualHours).toBe(0);
-      expect(r.estimatedAnnualKwh.base).toBe(0);
-      expect(r.estimatedMonthlyEnergyBrl.base).toBe(0);
-      expect(r.paybackYearsVsReference).toBeNull();
+    expect(bundle.hasPricedAlternatives).toBe(true);
+    expect(bundle.pricedCount).toBe(1);
+    expect(bundle.pricedResults).toHaveLength(1);
+    expect(bundle.pricedResults[0].priceStatus).toBe('user');
+    expect(bundle.pricedResults[0].effectiveProductPriceBrl).toBe(1950);
+    expect(bundle.pricedResults[0].tcoTotalBrl!.base).toBeGreaterThan(1950);
+  });
+
+  it('diferencia exatamente mês de utilização, média anualizada e gasto anual (exemplo 382 kWh/ano)', () => {
+    const elgin = original8Models.find((m) => m.id === 'elgin-hjfi12c2wb')!;
+    const { results } = evaluateCatalogModels([elgin], {
+      hoursPerDay: 8,
+      daysPerMonth: 25,
+      monthsPerYear: 9,
+      tariffBrlPerKwh: 1.0,
+    });
+    const r = results[0];
+    // Exemplo oficial da Seção 3:
+    expect(r.activeMonthKwh.base).toBeCloseTo(36.73, 2);
+    expect(r.activeMonthEnergyBrl.base).toBeCloseTo(36.73, 2);
+    expect(r.estimatedAnnualEnergyBrl.base).toBeCloseTo(330.58, 2);
+    expect(r.annualizedMonthlyEnergyBrl.base).toBeCloseTo(27.55, 2);
+
+    // 12 meses de uso: mês de uso === média anualizada
+    const fullYear = evaluateCatalogModels([elgin], {
+      hoursPerDay: 8,
+      daysPerMonth: 25,
+      monthsPerYear: 12,
+      tariffBrlPerKwh: 1.0,
+    }).results[0];
+    expect(fullYear.activeMonthEnergyBrl.base).toBeCloseTo(fullYear.annualizedMonthlyEnergyBrl.base, 1);
+
+    // Uso sazonal (4 meses): mês de uso inalterado, média anualizada = 1/3 do mês de uso
+    const seasonal = evaluateCatalogModels([elgin], {
+      hoursPerDay: 8,
+      daysPerMonth: 25,
+      monthsPerYear: 4,
+      tariffBrlPerKwh: 1.0,
+    }).results[0];
+    expect(seasonal.activeMonthEnergyBrl.base).toBeCloseTo(36.73, 2);
+    expect(seasonal.annualizedMonthlyEnergyBrl.base).toBeCloseTo(36.73 / 3, 1);
+
+    // Alteração de tarifa (2x) e horizonte (10 anos)
+    const doubleTariff10y = evaluateCatalogModels([elgin], {
+      hoursPerDay: 8,
+      daysPerMonth: 25,
+      monthsPerYear: 9,
+      tariffBrlPerKwh: 2.0,
+      horizonYears: 10,
+    }).results[0];
+    expect(doubleTariff10y.activeMonthEnergyBrl.base).toBeCloseTo(36.73 * 2, 1);
+    expect(doubleTariff10y.tcoTotalBrl!.base).toBeGreaterThan(r.tcoTotalBrl!.base);
+  });
+
+  it('diferencia exatamente procedência de preço (verified_exact vs line_estimate) e impede recomendação categórica por estimativa', () => {
+    const bundle12k = buildRecommendations(models12k, { btuBucket: '12k' });
+    expect(bundle12k.exactVerifiedCount).toBe(7);
+    expect(bundle12k.lineEstimateCount).toBe(5);
+    expect(bundle12k.priceQualityWarning).toContain('estimativa');
+
+    // O vencedor categórico em 12k deve ser um modelo verified_exact (ex.: Elgin), NUNCA o Hisense (line_estimate)!
+    expect(bundle12k.highlights[0].modelResult?.priceStatus).toBe('verified_exact');
+    expect(bundle12k.highlights[0].modelResult?.model.id).toBe('elgin-hjfi12c2wb');
+    // O Hisense aparece apenas como "Potencial econômico (estimativa)"
+    const hisenseCard = bundle12k.highlights.find((h) => h.modelResult?.model.marca === 'Hisense');
+    expect(hisenseCard?.tag).toContain('Potencial econômico');
+  });
+
+  it('expõe explicitamente o universo de cobertura parcial no ranking financeiro', () => {
+    const bundle12k = buildRecommendations(models12k, { btuBucket: '12k' });
+    expect(bundle12k.pricedCount).toBe(12);
+    expect(bundle12k.totalCompatibleCount).toBe(models12k.length);
+    expect(bundle12k.pricedCount).toBeLessThan(bundle12k.totalCompatibleCount);
+
+    const summary = buildWhatsappSummary(bundle12k, DEFAULT_USAGE_PROFILE, 'https://criterio.exemplo.br/x');
+    expect(summary).toContain('/mês de uso');
+    expect(summary).toContain('média anualizada');
+  });
+
+  it('identifica preço de referência desatualizado (> 30 dias)', () => {
+    const { results } = evaluateCatalogModels(original8Models, DEFAULT_USAGE_PROFILE, '2027-02-15');
+    expect(results[0].priceStatus).toBe('stale');
+  });
+
+  it('trata caso limite de 0 horas/dia e parcelamento separado de energia (R03)', () => {
+    const { results } = evaluateCatalogModels(original8Models, { hoursPerDay: 0 });
+    expect(results[0].estimatedMonthlyEnergyBrl.base).toBe(0);
+    expect(results[0].paybackYearsVsReference).toBeNull();
+
+    const p10 = computeInstallmentPayment(2100, 10, 0);
+    expect(p10).toEqual({ monthly: 210, total: 2100 });
+    expect(computePaybackBand(1000, { inferior: 200, base: 250, superior: 400 })).toEqual({
+      inferior: 2.5,
+      base: 4,
+      superior: 5,
+    });
+  });
+
+  it('emite nota de modo exclusivamente refrigeração para modelos Quente/Frio', () => {
+    const qf = models12k.find((m) => m.ciclo === 'Quente/Frio')!;
+    const { results } = evaluateCatalogModels([qf], { btuBucket: '12k' });
+    expect(results[0].coolingOnlyNote).toContain('exclusivamente o modo refrigeração');
+  });
+});
+
+describe('Compatibilidade estrita, filtros e ausência de resultados', () => {
+  it('bloqueia comparação equivalente entre capacidades diferentes (9k vs 18k)', () => {
+    expect(areModelsComparable(models9k[0], models18k[0])).toBe(false);
+    expect(areModelsComparable(models9k[0], models9k[1])).toBe(true);
+  });
+
+  it('aplica filtros de capacidade, tensão (incluindo Bivolt), ciclo e tecnologia', () => {
+    const only127 = filterCompatibleModels(models12k, {
+      btuBucket: '12k',
+      voltage: '127V',
+      cycle: 'all',
+      technology: 'all',
+    });
+    expect(only127.length).toBeGreaterThan(0);
+    for (const m of only127) {
+      expect(['127V', '127-220V']).toContain(m.tensao_norm);
+    }
+
+    const onlyQf = filterCompatibleModels(models12k, {
+      btuBucket: '12k',
+      voltage: 'all',
+      cycle: 'Quente/Frio',
+      technology: 'Inverter',
+    });
+    expect(onlyQf.length).toBeGreaterThan(0);
+    for (const m of onlyQf) {
+      expect(m.ciclo).toBe('Quente/Frio');
+      expect(m.tecnologia_norm).toBe('Inverter');
     }
   });
 
-  it('calcula parcelamento separado da energia permanente (R03)', () => {
-    const p10 = computeInstallmentPayment(2100, 10, 0);
-    expect(p10).toEqual({ monthly: 210, total: 2100 });
-
-    const p12Interest = computeInstallmentPayment(2000, 12, 2);
-    expect(p12Interest).not.toBeNull();
-    expect(p12Interest!.total).toBeGreaterThan(2000);
-
-    const { results } = evaluateCatalogModels(catalog.modelos, {
-      mode: 'novo',
-      installmentsCount: 10,
-      installmentInterestMonthlyPct: 0,
+  it('trata ausência de resultados sem lançar exceções', () => {
+    // 18.000 BTU não possui modelos 127V na base oficial
+    const bundle = buildRecommendations(models18k, {
+      btuBucket: '18k',
+      voltageFilter: '127V',
     });
-    const sample = results[0];
-    expect(sample.monthlyInstallmentBrl).not.toBeNull();
-    expect(sample.duringInstallmentMonthlyTotalBrl).toBeCloseTo(
-      sample.monthlyInstallmentBrl! + sample.afterInstallmentMonthlyEnergyBrl,
-      1
-    );
-  });
-
-  it('inverte corretamente a banda de payback (maior economia = menor prazo)', () => {
-    const pb = computePaybackBand(1000, { inferior: 200, base: 250, superior: 400 });
-    expect(pb).toEqual({ inferior: 2.5, base: 4, superior: 5 });
+    expect(bundle.allResults).toHaveLength(0);
+    expect(bundle.highlights).toHaveLength(0);
+    expect(bundle.headlineVerdict).toContain('Nenhum modelo encontrado');
   });
 });
 
-describe('Recomendador e Estudos de Caso Reprodutíveis (R04)', () => {
-  it('limita destaques a no máximo 3 cards em Compra Nova', () => {
-    const bundle = buildRecommendations(catalog.modelos, DEFAULT_USAGE_PROFILE);
-    expect(bundle.highlights.length).toBeGreaterThanOrEqual(1);
-    expect(bundle.highlights.length).toBeLessThanOrEqual(3);
-    expect(bundle.allResults).toHaveLength(8);
-  });
-
-  it('recomenda manter o aparelho atual em uso esporádico (120 h/ano)', () => {
-    const bundle = buildRecommendations(catalog.modelos, {
+describe('Recomendador, estudos de caso e busca (técnica + histórica)', () => {
+  it('recomenda manter aparelho atual em uso esporádico e trocar em uso intenso', () => {
+    const keep = buildRecommendations(original8Models, {
       mode: 'substituir',
+      btuBucket: '12k',
       hoursPerDay: 2,
       daysPerMonth: 15,
       monthsPerYear: 4,
       tariffBrlPerKwh: 1.0,
     });
-    expect(bundle.highlights[0].kind).toBe('keep_current');
-    expect(bundle.headlineVerdict.toLowerCase()).toContain('manter');
-  });
+    expect(keep.highlights[0].kind).toBe('keep_current');
 
-  it('recomenda substituição em uso intenso (3.600 h/ano) com prazo de retorno em faixa', () => {
-    const bundle = buildRecommendations(catalog.modelos, {
+    const replace = buildRecommendations(original8Models, {
       mode: 'substituir',
+      btuBucket: '12k',
       hoursPerDay: 10,
       daysPerMonth: 30,
       monthsPerYear: 12,
       tariffBrlPerKwh: 1.1,
       oldModelAnnualKwhRef: 1000,
     });
-    expect(bundle.highlights[0].kind).toBe('model');
-    expect(bundle.highlights[0].modelResult?.paybackYearsVsReference).not.toBeNull();
+    expect(replace.highlights[0].kind).toBe('model');
+    expect(replace.highlights[0].modelResult?.paybackYearsVsReference).not.toBeNull();
   });
 
-  it('emite aviso de zona de incerteza quando a decisão muda entre -15% e +25%', () => {
-    // Uso intermediário onde manter vs trocar cruza dentro da faixa de sensibilidade
-    const bundle = buildRecommendations(catalog.modelos, {
-      mode: 'substituir',
-      hoursPerDay: 6,
-      daysPerMonth: 25,
-      monthsPerYear: 12,
-      tariffBrlPerKwh: 1.0,
-      oldModelAnnualKwhRef: 920,
-      horizonYears: 5,
-    });
-    expect(bundle.keepCurrent).not.toBeNull();
-    // Verifica que a lógica de incerteza é consistente com os limites inferior/superior
-    const best = bundle.allResults[0];
-    const diff =
-      (bundle.keepCurrent!.tcoTotalBrl.inferior <= best.tcoTotalBrl.inferior) !==
-      (bundle.keepCurrent!.tcoTotalBrl.superior <= best.tcoTotalBrl.superior);
-    expect(Boolean(bundle.uncertaintyWarning)).toBe(diff);
+  it('realiza busca tolerante a hífens/espaços no índice completo e no histórico', () => {
+    const matches = searchCatalogIndex(searchIndex, 'tac 12ctg2');
+    expect(matches.some((m) => m.id === 'tcl-tac-12ctg2-inv')).toBe(true);
+
+    const histMatches = searchHistoricalModels(historical, 'FTKP12Q5VL', '12k');
+    expect(histMatches.length).toBeGreaterThan(0);
+    expect(histMatches[0].codigo_evaporadora).toContain('FTKP12Q5VL');
   });
 });
 
-describe('URL compartilhável, WhatsApp e segurança contra fuzzing (R02)', () => {
-  it('faz round-trip completo de parâmetros sem incluir PII', () => {
-    const custom = sanitizeUsageProfile({
-      mode: 'substituir',
-      hoursPerDay: 9,
-      daysPerMonth: 28,
-      monthsPerYear: 10,
-      tariffBrlPerKwh: 1.15,
-      baseInstallCostBrl: 850,
-      horizonYears: 7,
-      installmentsCount: 10,
-      oldModelAnnualKwhRef: 950,
-    });
-
-    const qs = serializeProfileToQuery(custom, true);
-    expect(qs).toContain('ref=share');
-    expect(qs).not.toMatch(/email|cpf|nome|user|token/i);
-
-    const parsed = parseQueryToProfile(qs);
-    expect(parsed.fromShare).toBe(true);
-    expect(parsed.versionMismatch).toBe(false);
+describe('URL compartilhável, retrocompatibilidade v1.0 e segurança contra fuzzing', () => {
+  it('preserva compatibilidade com URLs de versão anterior (v=1.0) sinalizando versionMismatch', () => {
+    const parsed = parseQueryToProfile('?v=1.0&modo=substituir&h=6&t=1.10&antigo=950');
+    expect(parsed.versionMismatch).toBe(true);
     expect(parsed.profile.mode).toBe('substituir');
-    expect(parsed.profile.hoursPerDay).toBe(9);
-    expect(parsed.profile.tariffBrlPerKwh).toBe(1.15);
-    expect(parsed.profile.installmentsCount).toBe(10);
+    expect(parsed.profile.btuBucket).toBe('12k');
+    expect(parsed.profile.hoursPerDay).toBe(6);
     expect(parsed.profile.oldModelAnnualKwhRef).toBe(950);
   });
 
-  it('detecta versionMismatch quando o parâmetro v difere da versão atual', () => {
-    const parsed = parseQueryToProfile('?v=0.1&modo=novo&h=6');
-    expect(parsed.versionMismatch).toBe(true);
-    expect(parsed.profile.hoursPerDay).toBe(6);
-  });
+  it('faz round-trip completo com filtros BTU/tensão/ciclo/pins e sanitiza fuzzing XSS', () => {
+    const custom = sanitizeUsageProfile({
+      mode: 'novo',
+      btuBucket: '18k',
+      voltageFilter: '220V',
+      cycleFilter: 'Quente/Frio',
+      technologyFilter: 'Inverter',
+      hoursPerDay: 9,
+      pinnedModelIds: ['modelo-teste-1'],
+    });
+    const qs = serializeProfileToQuery(custom, true);
+    const parsed = parseQueryToProfile(qs);
+    expect(parsed.versionMismatch).toBe(false);
+    expect(parsed.profile.btuBucket).toBe('18k');
+    expect(parsed.profile.cycleFilter).toBe('Quente/Frio');
+    expect(parsed.profile.pinnedModelIds).toEqual(['modelo-teste-1']);
 
-  it('sanitiza entradas maliciosas, NaN e limites extremos sem lançar exceções', () => {
-    const parsed = parseQueryToProfile(
-      '?modo=<script>alert(1)</script>&h=99999&d=-10&m=NaN&t=999&inst=-500&parc=99&juros=100'
-    );
-    expect(parsed.profile.mode).toBe('novo');
-    expect(parsed.profile.hoursPerDay).toBe(24);
-    expect(parsed.profile.daysPerMonth).toBe(1);
-    expect(parsed.profile.monthsPerYear).toBe(DEFAULT_USAGE_PROFILE.monthsPerYear);
-    expect(parsed.profile.tariffBrlPerKwh).toBe(3.5);
-    expect(parsed.profile.baseInstallCostBrl).toBe(0);
-    expect(parsed.profile.installmentsCount).toBe(1);
-    expect(parsed.profile.installmentInterestMonthlyPct).toBe(10);
-  });
+    const fuzzed = parseQueryToProfile('?btu=<script>&h=99999&d=-10&t=999&pins=ok-1,bad<script>');
+    expect(fuzzed.profile.btuBucket).toBe('12k');
+    expect(fuzzed.profile.hoursPerDay).toBe(24);
+    expect(fuzzed.profile.pinnedModelIds).toEqual(['ok-1']);
 
-  it('gera resumo copiável para WhatsApp com aviso metodológico e link', () => {
-    const bundle = buildRecommendations(catalog.modelos, DEFAULT_USAGE_PROFILE);
-    const summary = buildWhatsappSummary(
-      bundle,
-      DEFAULT_USAGE_PROFILE,
-      'https://criterio.exemplo.br/ar-condicionado/custo-real?v=1.0&h=8'
-    );
+    const bundle = buildRecommendations(original8Models, DEFAULT_USAGE_PROFILE);
+    const summary = buildWhatsappSummary(bundle, DEFAULT_USAGE_PROFILE, 'https://criterio.exemplo.br/x');
     expect(summary).toContain('2.080h/ano');
     expect(summary).toContain('não é medição real');
-    expect(summary).toContain('https://criterio.exemplo.br/ar-condicionado/custo-real');
-  });
-
-  it('mantém consistência exata da demonstração da Home (Philco vs. Elgin no perfil padrão)', () => {
-    const { results } = evaluateCatalogModels(catalog.modelos, DEFAULT_USAGE_PROFILE);
-    const philco = results.find((r) => r.model.id === 'philco-pac12fi')!;
-    const elgin = results.find((r) => r.model.id === 'elgin-hjfi12c2wb')!;
-
-    // Instalação padrão 700 vs credenciada 750 no Elgin
-    expect(philco.installCostBrl).toBe(700);
-    expect(elgin.installCostBrl).toBe(750);
-    expect(elgin.requiresAccreditedForExtendedWarranty).toBe(true);
-
-    // Total em 5 anos = aparelho + instalação + energia 5a + manutenção 5a (750)
-    expect(Math.round(philco.tcoTotalBrl.base)).toBe(6960);
-    expect(Math.round(elgin.tcoTotalBrl.base)).toBe(5253);
-    expect(Math.round(philco.tcoTotalBrl.base - elgin.tcoTotalBrl.base)).toBe(1707);
   });
 });

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="Aplicação no Cabeçalho Desktop e Mobile">
+  <title>Lucidra — Aplicação no Cabeçalho Desktop (1280px) e Mobile (390px)</title>
+  <rect width="1280" height="340" fill="#EEF1EC" />
+
+  <!-- Rótulo Desktop -->
+  <text x="40" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="700" fill="#142B39" fill-opacity="0.65">DESKTOP HEADER (1280px · h=72px · preserva estrutura atual)</text>
+  <rect x="40" y="48" width="1200" height="72" rx="12" fill="#F8F9F6" stroke="#142B39" stroke-opacity="0.1" />
+  <!-- Wordmark + tag -->
+  <text x="72" y="93" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.035em" fill="#142B39">lucidra<tspan fill="#167568">.</tspan></text>
+  <rect x="184" y="72" width="124" height="24" rx="12" fill="#167568" fill-opacity="0.1" />
+  <text x="198" y="88" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#167568">CLIMATIZAÇÃO</text>
+  <!-- Links -->
+  <text x="710" y="89" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="600" fill="#142B39">Comparador</text>
+  <text x="832" y="89" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="500" fill="#142B39" fill-opacity="0.72">Guias</text>
+  <text x="902" y="89" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="500" fill="#142B39" fill-opacity="0.72">Metodologia</text>
+  <text x="1018" y="89" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="500" fill="#142B39" fill-opacity="0.72">Privacidade</text>
+  <rect x="1124" y="66" width="92" height="36" rx="8" fill="#167568" />
+  <text x="1144" y="89" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#F8F9F6">Simular</text>
+
+  <!-- Rótulo Mobile -->
+  <text x="40" y="182" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="700" fill="#142B39" fill-opacity="0.65">MOBILE HEADER (390px · h=60px · sem quebra de layout)</text>
+  <rect x="40" y="196" width="390" height="60" rx="12" fill="#F8F9F6" stroke="#142B39" stroke-opacity="0.1" />
+  <text x="60" y="234" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.035em" fill="#142B39">lucidra<tspan fill="#167568">.</tspan></text>
+  <rect x="292" y="210" width="84" height="32" rx="8" fill="#167568" />
+  <text x="311" y="230" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F9F6">Simular</text>
+  <!-- Menu icon -->
+  <line x1="392" y1="220" x2="410" y2="220" stroke="#142B39" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="392" y1="226" x2="410" y2="226" stroke="#142B39" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="392" y1="232" x2="410" y2="232" stroke="#142B39" stroke-width="2.2" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,38 @@
+{
+  "pipeline_version": "2.0.0",
+  "generated_at": "2026-11-28T23:22:35.642Z",
+  "source_checksum_sha256": "40c277cec9e0e5924bcab69aff66c07437b6836b31abecb3d2bbb036410e5622",
+  "data_verificacao": "2026-11-28",
+  "total_models": 1526,
+  "total_historical": 479,
+  "commercial_priced_models": 42,
+  "search_index_bytes": 488820,
+  "historical_bytes": 190458,
+  "partitions": {
+    "9k": {
+      "file": "/data/ac/split-9k.json",
+      "count": 326,
+      "bytes": 396027
+    },
+    "12k": {
+      "file": "/data/ac/split-12k.json",
+      "count": 413,
+      "bytes": 502062
+    },
+    "18k": {
+      "file": "/data/ac/split-18k.json",
+      "count": 283,
+      "bytes": 344847
+    },
+    "24k": {
+      "file": "/data/ac/split-24k.json",
+      "count": 278,
+      "bytes": 338220
+    },
+    "30k-plus": {
+      "file": "/data/ac/split-30k-plus.json",
+      "count": 226,
+      "bytes": 272805
+    }
+  }
+}

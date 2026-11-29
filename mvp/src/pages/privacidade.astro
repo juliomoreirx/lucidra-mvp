@@ -66,10 +66,10 @@ import Layout from '../components/Layout.astro';
         </summary>
         <div class="mt-4 pt-4 border-t border-[#EFF3F0] space-y-3 text-xs text-[#2D404C] leading-relaxed">
           <p>
-            Para fins de medição mínima de utilidade (sem fingerprinting e sem identificadores de usuário), a arquitetura prevê exclusivamente 7 eventos anônimos:
+            Para fins de medição mínima de utilidade (sem fingerprinting e sem identificadores de usuário), a arquitetura prevê exclusivamente 9 eventos anônimos:
           </p>
           <p class="font-mono bg-[#F8F9F6] border border-[#DCE4E0] rounded-xl p-3 text-[11px] leading-relaxed">
-            tool_viewed · simulation_started · simulation_completed · share_initiated · share_visit_received · commercial_click · error_reported
+            tool_viewed · simulation_started · simulation_completed · product_searched · manual_price_entered · share_initiated · share_visit_received · commercial_click · error_reported
           </p>
           <p>
             Parâmetros aceitos na URL de compartilhamento: <span class="font-mono">v, modo, h, d, m, t, inst, anos, parc, juros, antigo, ref</span>. Todos passam por sanitização estrita de tipo e faixa numérica.

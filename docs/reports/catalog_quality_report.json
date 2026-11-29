@@ -1,0 +1,443 @@
+{
+  "pipeline_version": "2.0.0",
+  "generated_at": "2026-11-28T23:22:35.642Z",
+  "source_checksum_sha256": "40c277cec9e0e5924bcab69aff66c07437b6836b31abecb3d2bbb036410e5622",
+  "total_csv_rows": 7770,
+  "total_vigente_rows": 3459,
+  "split_hi_wall_vigente_valid": 1541,
+  "split_hi_wall_unique_exported": 1526,
+  "exact_duplicates_removed": 7,
+  "conflicting_revisions_quarantined": 8,
+  "incomplete_vigentes_quarantined": 1031,
+  "anomalous_vigentes_quarantined": 37,
+  "historical_records_exported": 479,
+  "commercial_overrides_matched": 42,
+  "commercial_overrides_unmatched": [],
+  "by_btu_bucket": {
+    "9k": 326,
+    "12k": 413,
+    "18k": 283,
+    "24k": 278,
+    "30k-plus": 226
+  },
+  "by_cycle": {
+    "Quente/Frio": 555,
+    "Frio": 971
+  },
+  "by_voltage": {
+    "220V": 1489,
+    "127-220V": 10,
+    "127V": 27
+  },
+  "by_technology": {
+    "Inverter": 1403,
+    "Fixa": 123
+  },
+  "diff_vs_previous": {
+    "added": 0,
+    "removed": 0,
+    "unchanged": 1526
+  },
+  "quarantine_sample": [
+    {
+      "rowIndex": 2,
+      "reason": "incomplete_technical_data",
+      "marca": "Samsung",
+      "modelo": "AR24MVSPBGNAZ+AR24MVSPBGXAZ",
+      "numero_registro": "002207/2017",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 3,
+      "reason": "incomplete_technical_data",
+      "marca": "Samsung",
+      "modelo": "AR12NVFPCWKNAZ + AR12NVFPCWKXAZ",
+      "numero_registro": "002207/2017",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 4,
+      "reason": "incomplete_technical_data",
+      "marca": "SAMSUNG",
+      "modelo": "AR18TVGZDWKNAZ",
+      "numero_registro": "002207/2017",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 5,
+      "reason": "incomplete_technical_data",
+      "marca": "SAMSUNG",
+      "modelo": "AR18TSGZDWKNAZ",
+      "numero_registro": "002207/2017",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 6,
+      "reason": "incomplete_technical_data",
+      "marca": "SAMSUNG",
+      "modelo": "AR18TVHZDWKNAZ",
+      "numero_registro": "002207/2017",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 13,
+      "reason": "incomplete_technical_data",
+      "marca": "HISENSE",
+      "modelo": "AW-08CWBRVGU00",
+      "numero_registro": "001749/2023",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 74,
+      "reason": "incomplete_technical_data",
+      "marca": "PIONEER - MODELO KF-51G/X PN / KF-51W/X PN",
+      "modelo": "PIONEER - MODELO KF-51G/X PN / KF-51W/X PN",
+      "numero_registro": "000963/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 158,
+      "reason": "incomplete_technical_data",
+      "marca": "Pioneer\t KF-88G /   KF-88W",
+      "modelo": "Pioneer\t KF-88G /   KF-88W",
+      "numero_registro": "000963/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 159,
+      "reason": "incomplete_technical_data",
+      "marca": "PIONEER - MODELO KF-66G/X PN / KF-66W/X PN",
+      "modelo": "PIONEER - MODELO KF-66G/X PN / KF-66W/X PN",
+      "numero_registro": "000963/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 161,
+      "reason": "incomplete_technical_data",
+      "marca": "Pioneer\t KF-66G /   KF-66W",
+      "modelo": "Pioneer\t KF-66G /   KF-66W",
+      "numero_registro": "000963/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 162,
+      "reason": "incomplete_technical_data",
+      "marca": "Pioneer\t KF-32G /   KF-32W",
+      "modelo": "Pioneer\t KF-32G /   KF-32W",
+      "numero_registro": "000963/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 163,
+      "reason": "incomplete_technical_data",
+      "marca": "PIONEER - MODELO KF-88G/X PN / KF-88W/X PN",
+      "modelo": "PIONEER - MODELO KF-88G/X PN / KF-88W/X PN",
+      "numero_registro": "000963/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 164,
+      "reason": "incomplete_technical_data",
+      "marca": "PIONEER\t KF-35G/B PN  / KF-35W/B PN",
+      "modelo": "PIONEER\t KF-35G/B PN  / KF-35W/B PN",
+      "numero_registro": "000964/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 257,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CCVA36515MC / 40KVCB36C5",
+      "numero_registro": "005227/2020",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 258,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CCVB60515MC / 40KVQB60C5",
+      "numero_registro": "005227/2020",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 262,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CQU036515MC / 42XQU36C5",
+      "numero_registro": "005864/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 263,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CQU060235MC / 42XQU60C5",
+      "numero_registro": "005864/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 264,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CQU048535MC / 42ZQA48C5",
+      "numero_registro": "005864/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 265,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "42MBCA18M5/7898626572482/38MBCA18M5/7898626572567",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 266,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "42MBCB09M5 / 38MBCB09M5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 267,
+      "reason": "incomplete_technical_data",
+      "marca": "Admiral",
+      "modelo": "38TVCA09A5 / 42AVCG09A5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 268,
+      "reason": "incomplete_technical_data",
+      "marca": "Comfee",
+      "modelo": "38TVCA12F5 / 42AVCG12F5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 269,
+      "reason": "incomplete_technical_data",
+      "marca": "Tempstar",
+      "modelo": "38TVCA12T5 / 42AVCG12T5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 270,
+      "reason": "incomplete_technical_data",
+      "marca": "Comfee",
+      "modelo": "38TVCA18F5 / 42AVCG18F5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 271,
+      "reason": "incomplete_technical_data",
+      "marca": "Silvermaxi",
+      "modelo": "38TVCA18V5 / 42AVCG18V5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 272,
+      "reason": "incomplete_technical_data",
+      "marca": "Comfee",
+      "modelo": "38TVCA22F5 / 42AVCG22F5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 273,
+      "reason": "incomplete_technical_data",
+      "marca": "MODERNITA",
+      "modelo": "38TVCA22D5 / 42AFVCG22D5",
+      "numero_registro": "005865/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 281,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "42MBQA24M5/7898626573786/38MBQA24M5/7898626573793",
+      "numero_registro": "005866/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 282,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "38TVQB09S5 / 42AFVQG09S5",
+      "numero_registro": "005866/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 283,
+      "reason": "incomplete_technical_data",
+      "marca": "SILVERMAXI",
+      "modelo": "38TVQA09V5 / 42AFVQG09V5",
+      "numero_registro": "005866/2016",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 287,
+      "reason": "incomplete_technical_data",
+      "marca": "Consul",
+      "modelo": "CBA22C/CBB22C ( 220V )",
+      "numero_registro": "003906/2012",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 290,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "40KVCA48C5 / 38CCV060515MC",
+      "numero_registro": "006156/2015",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 295,
+      "reason": "incomplete_technical_data",
+      "marca": "Comfee",
+      "modelo": "38KCY18F5 / 42AFCE18F5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 296,
+      "reason": "incomplete_technical_data",
+      "marca": "Maxiflex",
+      "modelo": "42AFCE12X5 / 38KCY12X5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 297,
+      "reason": "incomplete_technical_data",
+      "marca": "Tempstar",
+      "modelo": "42AFCE22T5 / 38KCW22T5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 298,
+      "reason": "incomplete_technical_data",
+      "marca": "Comfee",
+      "modelo": "38AFCF12F5 / 42AFCF12F5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 299,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "38TFCA09S5 /  42TFCA09S5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 300,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "38TFCA12S5 / 42TFCA12S5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 301,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer Midea",
+      "modelo": "38TFCA18S5 / 42TFCA18S5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 302,
+      "reason": "incomplete_technical_data",
+      "marca": "Silvermaxi",
+      "modelo": "38KCW09V5 / 42AFCE09V5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 303,
+      "reason": "incomplete_technical_data",
+      "marca": "Admiral",
+      "modelo": "38TFCA09A5 / 42AFCG09A5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 304,
+      "reason": "incomplete_technical_data",
+      "marca": "Admiral",
+      "modelo": "38TFCA12A5 / 42AFCG12A5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 305,
+      "reason": "incomplete_technical_data",
+      "marca": "Maxiflex",
+      "modelo": "38TFCA18X5 / 42AFCG18X5",
+      "numero_registro": "007915/2014",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 307,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CCU036515MC / 42XQU36C5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 308,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer",
+      "modelo": "38CCU036515MS / 42XQU36S5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 309,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer",
+      "modelo": "38CCU060235MS / 42XQU60S5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 310,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer",
+      "modelo": "38CCU060535MS / 42XQU60S5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 311,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CCU036515MC /\t42ZQA36C5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 312,
+      "reason": "incomplete_technical_data",
+      "marca": "Carrier",
+      "modelo": "38CCU048235MC /\t42ZQA48C5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    },
+    {
+      "rowIndex": 313,
+      "reason": "incomplete_technical_data",
+      "marca": "Springer",
+      "modelo": "38CCU036515MS / 42XQW36S5",
+      "numero_registro": "002964/2018",
+      "details": "Registro vigente sem IDRS (), kWh () ou BTU () válidos."
+    }
+  ]
+}

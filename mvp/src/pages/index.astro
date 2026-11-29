@@ -1,27 +1,37 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../components/Layout.astro';
-import catalogData from '../data/ac_12k.json';
-import type { AcCatalog } from '../domain/types';
+import type { AcModelRecord, CatalogManifest } from '../domain/types';
 import { DEFAULT_USAGE_PROFILE, evaluateCatalogModels } from '../domain/tcoEngine';
 
-// Demonstração real calculada pelo próprio motor determinístico com o catálogo auditado
-const catalog = catalogData as unknown as AcCatalog;
-const demoEval = evaluateCatalogModels(catalog.modelos, DEFAULT_USAGE_PROFILE);
+// Leitura em tempo de build das partições geradas pelo pipeline determinístico
+const dataDir = path.resolve(process.cwd(), 'public', 'data', 'ac');
+const manifest = JSON.parse(fs.readFileSync(path.join(dataDir, 'manifest.json'), 'utf8')) as CatalogManifest;
+const models12k = JSON.parse(fs.readFileSync(path.join(dataDir, 'split-12k.json'), 'utf8')) as AcModelRecord[];
+
+// Demonstração real calculada pelo próprio motor determinístico com os dados do pipeline
+const demoEval = evaluateCatalogModels(models12k, DEFAULT_USAGE_PROFILE);
 const demoCheap = demoEval.results.find((r) => r.model.id === 'philco-pac12fi')!;
 const demoBest = demoEval.results.find((r) => r.model.id === 'elgin-hjfi12c2wb')!;
 
-const demoDiffBase = Math.round(demoCheap.tcoTotalBrl.base - demoBest.tcoTotalBrl.base);
-const demoDiffMin = Math.round(demoCheap.tcoTotalBrl.inferior - demoBest.tcoTotalBrl.inferior);
-const demoDiffMax = Math.round(demoCheap.tcoTotalBrl.superior - demoBest.tcoTotalBrl.superior);
+const demoDiffBase = Math.round(demoCheap.tcoTotalBrl!.base - demoBest.tcoTotalBrl!.base);
+const demoDiffMin = Math.round(demoCheap.tcoTotalBrl!.inferior - demoBest.tcoTotalBrl!.inferior);
+const demoDiffMax = Math.round(demoCheap.tcoTotalBrl!.superior - demoBest.tcoTotalBrl!.superior);
+const demoMonthSavings = demoBest.activeMonthSavingsVsReferenceBrl?.base ?? 0;
 const demoPurchaseDiff = Math.round(
-  demoBest.model.preco_referencia_brl.ponto_simulacao -
-    demoCheap.model.preco_referencia_brl.ponto_simulacao
+  demoBest.effectiveProductPriceBrl! - demoCheap.effectiveProductPriceBrl!
 );
-const maxBar = Math.max(demoCheap.tcoTotalBrl.base, demoBest.tcoTotalBrl.base);
+const maxBar = Math.max(demoCheap.tcoTotalBrl!.base, demoBest.tcoTotalBrl!.base);
 
 const calcPct = (val: number) => `${Math.round((val / maxBar) * 1000) / 10}%`;
-const brl = (val: number) =>
-  Math.round(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const brl = (val: number, decimals = 0) =>
+  val.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
 
 const demoMaint = DEFAULT_USAGE_PROFILE.annualMaintenanceBrl * DEFAULT_USAGE_PROFILE.horizonYears;
 const cheapEnergy = demoCheap.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFILE.horizonYears;
@@ -70,7 +80,7 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
           </li>
           <li class="inline-flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-[#167568]" aria-hidden="true"></span>
-            Dados oficiais do Inmetro
+            {manifest.total_models.toLocaleString('pt-BR')} modelos oficiais Inmetro
           </li>
           <li class="inline-flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-[#167568]" aria-hidden="true"></span>
@@ -93,7 +103,6 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
 
           <!-- Barras em escala comum -->
           <div class="space-y-4">
-            <!-- Barra 1: Mais barato na compra (Philco Convencional) -->
             <div class="space-y-1.5">
               <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
                 <div>
@@ -101,25 +110,24 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
                   <span class="text-[#4B5C66] ml-1.5 text-xs">({demoCheap.model.nome_comercial.replace('Split Hi Wall ', '')})</span>
                 </div>
                 <span class="font-mono font-bold text-[#142B39] tabular-nums shrink-0">
-                  {brl(demoCheap.tcoTotalBrl.base)}
+                  {brl(demoCheap.tcoTotalBrl!.base)}
                 </span>
               </div>
               <div
                 class="h-3.5 w-full rounded-full bg-[#EFF3F0] overflow-hidden flex"
                 role="img"
-                aria-label={`Philco Convencional: total estimado ${brl(demoCheap.tcoTotalBrl.base)} em 5 anos — aparelho ${brl(demoCheap.model.preco_referencia_brl.ponto_simulacao)}, instalação ${brl(demoCheap.installCostBrl)}, energia ${brl(cheapEnergy)}, manutenção ${brl(demoMaint)}`}
+                aria-label={`Philco Convencional: total estimado ${brl(demoCheap.tcoTotalBrl!.base)} em 5 anos — aparelho ${brl(demoCheap.effectiveProductPriceBrl!)}, instalação ${brl(demoCheap.installCostBrl)}, energia ${brl(cheapEnergy)}, manutenção ${brl(demoMaint)}`}
               >
-                <div style={`width: ${calcPct(demoCheap.model.preco_referencia_brl.ponto_simulacao)}`} class="bg-[#142B39] h-full" />
+                <div style={`width: ${calcPct(demoCheap.effectiveProductPriceBrl!)}`} class="bg-[#142B39] h-full" />
                 <div style={`width: ${calcPct(demoCheap.installCostBrl)}`} class="bg-[#53636D] h-full" />
                 <div style={`width: ${calcPct(cheapEnergy)}`} class="bg-[#C2783B] h-full" />
                 <div style={`width: ${calcPct(demoMaint)}`} class="bg-[#CBD5D0] h-full" />
               </div>
               <p class="text-xs text-[#4B5C66] tabular-nums">
-                Aparelho {brl(demoCheap.model.preco_referencia_brl.ponto_simulacao)} + inst. {brl(demoCheap.installCostBrl)} · Energia ~{brl(cheapEnergy)} ({brl(demoCheap.estimatedMonthlyEnergyBrl.base)}/mês) + manut. {brl(demoMaint)}
+                Conta de luz no mês de uso: <strong class="text-[#142B39]">~{brl(demoCheap.activeMonthEnergyBrl.base, 2)}/mês</strong> ({demoCheap.activeMonthKwh.base.toFixed(1).replace('.', ',')} kWh · média anualizada: {brl(demoCheap.annualizedMonthlyEnergyBrl.base, 2)}/mês) · Compra {brl(demoCheap.effectiveProductPriceBrl!)} + inst. {brl(demoCheap.installCostBrl)} + manut. {brl(demoMaint)}
               </p>
             </div>
 
-            <!-- Barra 2: Menor custo real (Elgin Eco Inverter II) -->
             <div class="space-y-1.5">
               <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
                 <div>
@@ -127,41 +135,39 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
                   <span class="text-[#4B5C66] ml-1.5 text-xs">({demoBest.model.nome_comercial})</span>
                 </div>
                 <span class="font-mono font-bold text-[#0F5C52] tabular-nums shrink-0">
-                  {brl(demoBest.tcoTotalBrl.base)}
+                  {brl(demoBest.tcoTotalBrl!.base)}
                 </span>
               </div>
               <div
                 class="h-3.5 w-full rounded-full bg-[#EFF3F0] overflow-hidden flex"
                 role="img"
-                aria-label={`Elgin Eco Inverter II: total estimado ${brl(demoBest.tcoTotalBrl.base)} em 5 anos — aparelho ${brl(demoBest.model.preco_referencia_brl.ponto_simulacao)}, instalação credenciada ${brl(demoBest.installCostBrl)}, energia ${brl(bestEnergy)}, manutenção ${brl(demoMaint)}`}
+                aria-label={`Elgin Eco Inverter II: total estimado ${brl(demoBest.tcoTotalBrl!.base)} em 5 anos — aparelho ${brl(demoBest.effectiveProductPriceBrl!)}, instalação credenciada ${brl(demoBest.installCostBrl)}, energia ${brl(bestEnergy)}, manutenção ${brl(demoMaint)}`}
               >
-                <div style={`width: ${calcPct(demoBest.model.preco_referencia_brl.ponto_simulacao)}`} class="bg-[#142B39] h-full" />
+                <div style={`width: ${calcPct(demoBest.effectiveProductPriceBrl!)}`} class="bg-[#142B39] h-full" />
                 <div style={`width: ${calcPct(demoBest.installCostBrl)}`} class="bg-[#53636D] h-full" />
                 <div style={`width: ${calcPct(bestEnergy)}`} class="bg-[#167568] h-full" />
                 <div style={`width: ${calcPct(demoMaint)}`} class="bg-[#CBD5D0] h-full" />
               </div>
               <p class="text-xs text-[#4B5C66] tabular-nums">
-                Aparelho {brl(demoBest.model.preco_referencia_brl.ponto_simulacao)} (+{brl(demoPurchaseDiff)}) + inst. credenciada {brl(demoBest.installCostBrl)} · Energia ~{brl(bestEnergy)} ({brl(demoBest.estimatedMonthlyEnergyBrl.base)}/mês) + manut. {brl(demoMaint)}
+                Conta de luz no mês de uso: <strong class="text-[#0F5C52]">~{brl(demoBest.activeMonthEnergyBrl.base, 2)}/mês</strong> ({demoBest.activeMonthKwh.base.toFixed(1).replace('.', ',')} kWh · média anualizada: {brl(demoBest.annualizedMonthlyEnergyBrl.base, 2)}/mês) · Compra {brl(demoBest.effectiveProductPriceBrl!)} (+{brl(demoPurchaseDiff)}) + inst. credenciada {brl(demoBest.installCostBrl)} + manut. {brl(demoMaint)}
               </p>
             </div>
           </div>
 
-          <!-- Destaque discreto da economia estimada -->
           <div class="rounded-xl bg-[#E6F2EF]/80 border border-[#C6E3DC] px-4 py-3 flex flex-wrap items-baseline justify-between gap-2">
-            <span class="text-xs font-semibold text-[#142B39]">
-              Economia estimada em 5 anos
-            </span>
-            <div class="text-right">
-              <span class="font-mono font-bold text-sm text-[#0F5C52] tabular-nums">
-                ~{brl(demoDiffBase)}
+            <div>
+              <span class="text-xs font-semibold text-[#142B39] block">
+                Economia estimada: ~{brl(demoMonthSavings, 2)}/mês de uso
               </span>
-              <span class="block text-[11px] font-mono text-[#4B5C66] tabular-nums">
-                cenários (-15% a +25%): {brl(demoDiffMin)} a {brl(demoDiffMax)}
+              <span class="text-[11px] text-[#4B5C66]">
+                Acumulado em 5 anos (cenários -15% a +25%: {brl(demoDiffMin)} a {brl(demoDiffMax)})
               </span>
             </div>
+            <span class="font-mono font-bold text-base text-[#0F5C52] tabular-nums">
+              ~{brl(demoDiffBase)}
+            </span>
           </div>
 
-          <!-- Legenda completa da escala comum (todos os componentes) -->
           <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 border-t border-[#EFF3F0] text-xs text-[#4B5C66]">
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#142B39]"></span>Aparelho</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#53636D]"></span>Instalação</span>
@@ -170,7 +176,6 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#CBD5D0]"></span>Manutenção</span>
           </div>
 
-          <!-- Nota de transparência exata e alinhada ao motor -->
           <p class="text-xs text-[#4B5C66] bg-[#F8F9F6] rounded-lg px-3.5 py-2.5 leading-relaxed">
             <strong>Estimativa ilustrativa</strong> para 8h/dia, 25 dias/mês, 9 meses/ano, tarifa de R$ 1,00/kWh, manutenção de R$ 150/ano e instalação padrão de R$ 700 (R$ 750 no Elgin, pela exigência de instalador credenciado para garantia estendida). Não é medição real.
           </p>
@@ -187,16 +192,16 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
           Decida em menos de um minuto
         </h2>
         <p class="text-sm sm:text-base text-[#4B5C66]">
-          Sem planilhas, sem precisar decorar siglas técnicas e sem esconder o que pode mudar a conta.
+          Compare alternativas por capacidade ou pesquise o código exato do modelo que você encontrou na loja.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="rounded-2xl bg-[#F8F9F6] border border-[#DCE4E0] p-6 space-y-2.5">
           <span class="font-mono text-xs font-semibold text-[#0F5C52]">01 · Seu uso</span>
-          <h3 class="text-base font-bold text-[#142B39]">Informe como você usa</h3>
+          <h3 class="text-base font-bold text-[#142B39]">Escolha a capacidade ou busque um modelo</h3>
           <p class="text-sm text-[#4B5C66] leading-relaxed">
-            Escolha se quer comprar um aparelho novo ou avaliar se vale trocar o antigo. Ajuste horas por dia e o valor do seu kWh.
+            Filtre de 9.000 a 30.000+ BTU, 127V ou 220V, Só Frio ou Quente/Frio — ou digite o código da etiqueta do aparelho que você viu na loja.
           </p>
         </div>
 
@@ -204,7 +209,7 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
           <span class="font-mono text-xs font-semibold text-[#0F5C52]">02 · Conta completa</span>
           <h3 class="text-base font-bold text-[#142B39]">Veja o custo real em 5 anos</h3>
           <p class="text-sm text-[#4B5C66] leading-relaxed">
-            Somamos preço de referência, instalação (incluindo exigência de credenciado para garantia), manutenção e cenários de variação do consumo de energia.
+            Somamos preço (de referência ou informado por você), instalação, manutenção e cenários de variação do consumo de energia.
           </p>
         </div>
 
@@ -212,19 +217,18 @@ const bestEnergy = demoBest.estimatedAnnualEnergyBrl.base * DEFAULT_USAGE_PROFIL
           <span class="font-mono text-xs font-semibold text-[#0F5C52]">03 · Decisão honesta</span>
           <h3 class="text-base font-bold text-[#142B39]">Compre certo — ou não troque</h3>
           <p class="text-sm text-[#4B5C66] leading-relaxed">
-            Se você usa pouco o ar-condicionado, avisamos claramente quando manter o aparelho atual é a opção mais econômica.
+            Se você já tem um aparelho antigo, pesquise o registro dele no histórico do Inmetro e veja com clareza se vale trocar ou manter.
           </p>
         </div>
       </div>
 
-      <!-- CTA de fechamento limpo -->
       <div class="rounded-2xl bg-[#142B39] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-1.5 max-w-xl">
           <h3 class="text-lg sm:text-xl font-bold tracking-[-0.02em]">
-            Pronto para comparar modelos de ar-condicionado 12.000 BTU?
+            Pronto para comparar modelos de ar-condicionado?
           </h3>
           <p class="text-sm text-[#CBD5D0]">
-            8 modelos de 12.000 BTU conferidos na tabela oficial do Inmetro — gratuito e sem cadastro.
+            {manifest.total_models.toLocaleString('pt-BR')} modelos Split Hi-Wall (9.000 a 30.000+ BTU) conferidos na tabela oficial do Inmetro — gratuito e sem cadastro.
           </p>
         </div>
         <a

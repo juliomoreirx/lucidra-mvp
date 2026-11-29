@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Lucidra App Icon">
+  <title>Lucidra — Ícone de Aplicativo (512x512)</title>
+  <rect width="512" height="512" rx="112" fill="#142B39" />
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#F8F9F6" stroke-opacity="0.08" stroke-width="2" />
+  <!-- Monograma geométrico l. -->
+  <rect x="164" y="118" width="66" height="276" rx="33" fill="#F8F9F6" />
+  <circle cx="318" cy="352" r="44" fill="#167568" />
+  <circle cx="318" cy="352" r="44" fill="none" stroke="#28B5A0" stroke-opacity="0.35" stroke-width="4" />
+</svg>

@@ -1,0 +1,129 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../components/Layout.astro';
+import type { AcModelRecord } from '../../domain/types';
+import { buildRecommendations } from '../../domain/recommender';
+
+const split12k = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public', 'data', 'ac', 'split-12k.json'), 'utf8')
+) as AcModelRecord[];
+
+// Cenário 1: Uso esporádico (2h/dia, 15d/mês, 4m/ano = 120 h/ano)
+const lowUse = buildRecommendations(split12k, {
+  mode: 'substituir',
+  btuBucket: '12k',
+  hoursPerDay: 2,
+  daysPerMonth: 15,
+  monthsPerYear: 4,
+  tariffBrlPerKwh: 1.0,
+  oldModelAnnualKwhRef: 900,
+});
+
+// Cenário 2: Uso intenso (10h/dia, 30d/mês, 12m/ano = 3.600 h/ano)
+const highUse = buildRecommendations(split12k, {
+  mode: 'substituir',
+  btuBucket: '12k',
+  hoursPerDay: 10,
+  daysPerMonth: 30,
+  monthsPerYear: 12,
+  tariffBrlPerKwh: 1.1,
+  oldModelAnnualKwhRef: 1000,
+});
+
+const brl = (v: number, dec = 0) =>
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Quando NÃO vale a pena trocar seu ar-condicionado antigo por um Inverter',
+  datePublished: '2026-11-28',
+  dateModified: '2026-11-28',
+  inLanguage: 'pt-BR',
+};
+---
+
+<Layout
+  title="Quando NÃO vale a pena trocar seu ar-condicionado antigo? | Critério"
+  description="Veja em números quando manter um ar-condicionado antigo funcionando custa menos em 5 anos do que trocar por um Inverter novo."
+  canonicalPath="/guias/quando-nao-trocar-ar-condicionado-antigo"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleJsonLd)} />
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-8">
+    <div class="space-y-3 border-b border-[#DCE4E0] pb-6">
+      <nav aria-label="Caminho" class="flex items-center gap-2 text-xs text-[#4B5C66]">
+        <a href="/guias" class="hover:text-[#142B39] underline-offset-2 hover:underline">Guias</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#142B39] font-medium">Trocar ou manter</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#142B39] leading-tight">
+        Quando NÃO vale a pena trocar seu ar-condicionado antigo por um Inverter
+      </h1>
+      <p class="text-base text-[#4B5C66] leading-relaxed">
+        <strong>Resposta direta:</strong> se o seu aparelho ainda funciona bem e você o liga pouco (menos de ~300 horas por ano), a economia na conta de luz dificilmente recupera o investimento de compra + instalação em 5 anos.
+      </p>
+    </div>
+
+    <section class="space-y-4 text-sm sm:text-base text-[#2D404C] leading-relaxed">
+      <h2 class="text-xl font-bold text-[#142B39]">Dois cenários opostos com números reais (12.000 BTU)</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white border-2 border-[#167568]/40 rounded-2xl p-5 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E6F2EF] text-[#0F5C52] text-xs font-bold">
+            Uso leve · 120 h/ano (2h/dia no verão)
+          </span>
+          <p class="text-sm font-bold text-[#142B39]">Melhor decisão financeira: Manter o atual</p>
+          <p class="text-xs text-[#4B5C66] leading-relaxed">
+            Manter o aparelho antigo (ref. 900 kWh/ano) custa cerca de{' '}
+            <strong class="font-mono text-[#142B39]">{brl(lowUse.keepCurrent!.activeMonthEnergyBrl.base, 2)}/mês de uso</strong> e{' '}
+            <strong class="font-mono text-[#0F5C52]">{brl(lowUse.keepCurrent!.tcoTotalBrl.base)} em 5 anos</strong> (incluindo manutenção), contra mais de{' '}
+            <strong class="font-mono text-[#142B39]">{brl(lowUse.pricedResults[0].tcoTotalBrl!.base)}</strong> para comprar e instalar um novo.
+          </p>
+          <a
+            href="/ar-condicionado/custo-real?modo=substituir&btu=12k&h=2&d=15&m=4&t=1.00&antigo=900"
+            class="inline-block pt-1 text-xs font-bold text-[#0F5C52] hover:underline"
+          >
+            Ver este cenário no comparador →
+          </a>
+        </div>
+
+        <div class="bg-white border border-[#DCE4E0] rounded-2xl p-5 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#142B39] text-white text-xs font-bold">
+            Uso intenso · 3.600 h/ano (10h/dia todo dia)
+          </span>
+          <p class="text-sm font-bold text-[#142B39]">Melhor decisão financeira: Trocar por Inverter</p>
+          <p class="text-xs text-[#4B5C66] leading-relaxed">
+            Manter o antigo (ref. 1.000 kWh/ano a R$ 1,10/kWh) custa cerca de{' '}
+            <strong class="font-mono text-[#142B39]">{brl(highUse.keepCurrent!.activeMonthEnergyBrl.base, 2)}/mês</strong> ({brl(highUse.keepCurrent!.tcoTotalBrl.base)} em 5 anos). Trocar por um Inverter eficiente cai para{' '}
+            <strong class="font-mono text-[#0F5C52]">{brl(highUse.pricedResults[0].activeMonthEnergyBrl.base, 2)}/mês</strong> ({brl(highUse.pricedResults[0].tcoTotalBrl!.base)} em 5 anos já contando aparelho e instalação).
+          </p>
+          <a
+            href="/ar-condicionado/custo-real?modo=substituir&btu=12k&h=10&d=30&m=12&t=1.10&antigo=1000"
+            class="inline-block pt-1 text-xs font-bold text-[#0F5C52] hover:underline"
+          >
+            Ver este cenário no comparador →
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#FFF8EB] border border-[#F3D5A5] p-4 text-xs sm:text-sm text-[#9A4D09]">
+        <strong>Limitação importante:</strong> aparelhos muito antigos não possuem etiqueta IDRS; quando o código do seu aparelho não consta na base histórica do Inmetro, a estimativa usa uma referência editável e tem confiança menor. Se o aparelho atual já apresenta defeitos frequentes ou ruído excessivo, fatores além da conta de luz também pesam na decisão.
+      </div>
+    </section>
+
+    <div class="rounded-2xl bg-[#142B39] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-bold text-base">Teste com o código histórico do seu aparelho atual</p>
+        <p class="text-xs text-[#CBD5D0]">Pesquise entre 479 registros históricos do Inmetro ou digite o consumo manual.</p>
+      </div>
+      <a
+        href="/ar-condicionado/custo-real?modo=substituir&btu=12k"
+        class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#167568] hover:bg-[#126257] text-white text-sm font-semibold min-h-[44px]"
+      >
+        Simular troca ou manutenção →
+      </a>
+    </div>
+  </article>
+</Layout>

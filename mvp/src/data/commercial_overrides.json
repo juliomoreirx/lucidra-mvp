@@ -1,0 +1,974 @@
+{
+  "version": "3.1",
+  "updated_at": "2026-11-28",
+  "notes": "Camada comercial auditada (Fase 05): 7 modelos com faixa observada para o codigo exato (exact_model) e 35 modelos com estimativa de faixa da linha comercial (commercial_line). Estimativas de linha nunca fundamentam recomendacoes categoricas de melhor compra.",
+  "overrides": [
+    {
+      "legacy_id": "daikin-ftkp12s5vl",
+      "match": {
+        "numero_registro": "001167/2021",
+        "codigo_evaporadora": "FTKP12S5VL"
+      },
+      "nome_comercial": "Daikin EcoSwing Smart Gold R-32",
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto + 10 anos compressor condicionados a instalacao por rede credenciada Daikin.",
+        "origem": "daikin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa observada para o codigo exato FTKP12S5VL/RKP12S5VL em grandes redes (Frigelar, Leveros, Magalu)",
+        "faixa_min": 3000,
+        "faixa_max": 3600,
+        "ponto_simulacao": 3300,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao manual em varejistas BR (Frigelar, Leveros, Magalu, Amazon BR)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Substitui FTKP12Q5VL/RKP12Q5VL (Excluido no CSV PBE)."
+    },
+    {
+      "legacy_id": "elgin-hjfi12c2wb",
+      "match": {
+        "numero_registro": "006724/2014",
+        "codigo_evaporadora": "HJFI12C2WB"
+      },
+      "nome_comercial": "Elgin Eco Inverter II",
+      "garantia": {
+        "produto_meses": 36,
+        "compressor_meses": 120,
+        "condicoes": "Confirmado em elgin.com.br: 3 anos produto + ate 10 anos compressor APENAS com instalacao por empresa/tecnico credenciado Elgin (com CTI); sem credenciado, fica restrita a garantia legal de 90 dias.",
+        "origem": "elgin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa observada para o codigo exato HJFI12C2WB (Elgin Eco Inverter II 12k)",
+        "faixa_min": 1990,
+        "faixa_max": 2500,
+        "ponto_simulacao": 2100,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao para o codigo exato HJFI12C2WB em varejistas BR (Extra, Mercado Livre, Elgin)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Existem outros codigos vigentes Elgin 12k com consumos distintos no PBE. Conferir sempre o codigo exato na etiqueta."
+    },
+    {
+      "legacy_id": "lg-s3nq120akh0",
+      "match": {
+        "numero_registro": "004733/2023",
+        "codigo_evaporadora": "S3NQ120AKH0"
+      },
+      "nome_comercial": "LG Dual Inverter R-32",
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": 120,
+        "condicoes": "1 ano produto + 10 anos compressor conforme politica padrao LG Brasil (validar certificado do modelo exato).",
+        "origem": "leveros.com.br (2026-11-28) — pendente confirmacao direta em lg.com/br"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa generica observada para a linha comercial LG Dual Inverter 12k R-32",
+        "faixa_min": 2400,
+        "faixa_max": 3000,
+        "ponto_simulacao": 2650,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      },
+      "observacoes": "Codigo comercial de loja difere frequentemente do codigo tecnico PBE; confirmar correspondencia exata."
+    },
+    {
+      "legacy_id": "midea-42agvci12m5",
+      "match": {
+        "numero_registro": "006337/2023",
+        "codigo_evaporadora": "42AGVCI12M5"
+      },
+      "nome_comercial": "Springer Midea Xtreme Save / AirVolution Connect",
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto condicionados a instalacao por rede credenciada Midea Carrier; 10 anos compressor.",
+        "origem": "leverosintegra.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa observada para o codigo 42AGVCI12M5/38AGVCI12M5 em varejistas BR",
+        "faixa_min": 2100,
+        "faixa_max": 2800,
+        "ponto_simulacao": 2350,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao manual em varejistas BR (Frigelar, Leveros, Magalu, Amazon BR)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Nao confundir com 42AFVCI12S5/38TVCI12S5 nem com a linha Midea AI Ecomaster."
+    },
+    {
+      "legacy_id": "gree-gwc12atc-d6dna1bb",
+      "match": {
+        "numero_registro": "006408/2014",
+        "codigo_evaporadora": "GWC12ATC-D6DNA1BB/I"
+      },
+      "nome_comercial": "Gree G-Top Auto Inverter",
+      "garantia": {
+        "produto_meses": 60,
+        "compressor_meses": 120,
+        "condicoes": "Ate 5 anos produto e 10 anos compressor condicionados a instalacao por credenciado Gree.",
+        "origem": "gree.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa observada para o codigo exato GWC12ATC-D6DNA1BB (Gree G-Top Inverter 12k)",
+        "faixa_min": 2100,
+        "faixa_max": 2600,
+        "ponto_simulacao": 2300,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao para o codigo exato GWC12ATC-D6DNA1BB em varejistas BR (Magalu, Central Ar, Leveros)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Consta uma segunda linha identica com Status do Modelo = Excluido no CSV PBE (preservada apenas como historico)."
+    },
+    {
+      "legacy_id": "samsung-ar12dyfaawknaz",
+      "match": {
+        "numero_registro": "012321/2024",
+        "codigo_evaporadora": "AR12DYFAAWKNAZ"
+      },
+      "nome_comercial": "Samsung WindFree AI R-32",
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": 120,
+        "condicoes": "1 ano produto + 10 anos compressor Digital Inverter (validar certificado em samsung.com/br).",
+        "origem": "poloar.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa comercial tipica observada (R$ 2.300-3.200) e oferta pontual de R$ 1.921,34 Pix em 26/11/2026",
+        "faixa_min": 1921,
+        "faixa_max": 3200,
+        "ponto_simulacao": 2650,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao manual em varejistas BR (Frigelar, Leveros, Magalu, Amazon BR)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Na linha vigente (Incluido) do CSV PBE consta como Classe B (IDRS 6.00, 488.0 kWh/ano)."
+    },
+    {
+      "legacy_id": "tcl-tac-12ctg2-inv",
+      "match": {
+        "numero_registro": "003924/2024",
+        "codigo_evaporadora": "TAC-12CTG2-INV"
+      },
+      "nome_comercial": "TCL T-Pro 2.0 Inverter",
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": null,
+        "condicoes": "1 ano garantia padrao de fabrica; politica de extensao do compressor pendente de confirmacao em manual oficial TCL.",
+        "origem": "leveros.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa observada para o codigo exato TAC-12CTG2-INV (TCL T-Pro 2.0 Inverter 12k)",
+        "faixa_min": 2000,
+        "faixa_max": 2700,
+        "ponto_simulacao": 2099,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao para o codigo exato TAC-12CTG2-INV em varejistas BR (Dufrio, Magalu)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Confirmar preco exato do codigo TAC-12CTG2-INV (So Frio) antes de publicar links."
+    },
+    {
+      "legacy_id": "philco-pac12fi",
+      "match": {
+        "numero_registro": "009156/2024",
+        "codigo_evaporadora": "PAC12FI"
+      },
+      "nome_comercial": "Philco Split Hi Wall Convencional R-32",
+      "garantia": {
+        "produto_meses": 12,
+        "compressor_meses": 24,
+        "condicoes": "1 ano produto; verificar condicoes de extensao do compressor no manual oficial Philco.",
+        "origem": "philco.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "exact_model",
+        "tipo_preco": "Faixa observada para o codigo exato PAC12FI em varejistas BR",
+        "faixa_min": 1600,
+        "faixa_max": 2000,
+        "ponto_simulacao": 1750,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Observacao manual em varejistas BR (Frigelar, Leveros, Magalu, Amazon BR)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Observada no varejo BR em 28/11/2026",
+        "nivel_confianca": "media"
+      },
+      "observacoes": "Referencia vigente de modelo Convencional (On/Off) homologado na norma IDRS."
+    },
+    {
+      "match": {
+        "numero_registro": "004733/2023",
+        "codigo_evaporadora": "S3NQ090AKK0"
+      },
+      "nome_comercial": "LG Dual Inverter R-32 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha LG Dual Inverter 9k Frio em varejistas BR (Dufrio, Leveros)",
+        "faixa_min": 2100,
+        "faixa_max": 2600,
+        "ponto_simulacao": 2350,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      },
+      "observacoes": "Garantia do codigo exato pendente de verificacao direta no fabricante."
+    },
+    {
+      "match": {
+        "numero_registro": "014469/2024",
+        "codigo_evaporadora": "S3NW091L1C0"
+      },
+      "nome_comercial": "LG Dual Inverter Quente/Frio 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha LG Dual Inverter 9k Quente/Frio em varejistas BR",
+        "faixa_min": 2300,
+        "faixa_max": 2850,
+        "ponto_simulacao": 2550,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      },
+      "observacoes": "Modelo Quente/Frio; estimativa PBE cobre apenas refrigeracao."
+    },
+    {
+      "match": {
+        "numero_registro": "001167/2021",
+        "codigo_evaporadora": "FTKP09S5VL"
+      },
+      "nome_comercial": "Daikin EcoSwing Smart R-32 9.000 BTU",
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto + 10 anos compressor condicionados a instalacao por rede credenciada Daikin.",
+        "origem": "daikin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Daikin EcoSwing 9k Frio em varejistas BR",
+        "faixa_min": 2600,
+        "faixa_max": 3100,
+        "ponto_simulacao": 2850,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006337/2023",
+        "codigo_evaporadora": "42EZVCB09M5"
+      },
+      "nome_comercial": "Midea AI Ecomaster Inverter 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Midea Inverter 9k Frio em varejistas BR",
+        "faixa_min": 1800,
+        "faixa_max": 2300,
+        "ponto_simulacao": 2050,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006337/2023",
+        "codigo_evaporadora": "42EZVQA09M5"
+      },
+      "nome_comercial": "Midea AI Ecomaster Quente/Frio 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Midea Inverter 9k Quente/Frio em varejistas BR",
+        "faixa_min": 2050,
+        "faixa_max": 2550,
+        "ponto_simulacao": 2300,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "008048/2022",
+        "codigo_evaporadora": "AR09CVFAAWKNAZ"
+      },
+      "nome_comercial": "Samsung WindFree AI 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Samsung WindFree 9k Frio em varejistas BR",
+        "faixa_min": 2200,
+        "faixa_max": 2800,
+        "ponto_simulacao": 2500,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006724/2014",
+        "codigo_evaporadora": "HJFI09C2WB"
+      },
+      "nome_comercial": "Elgin Eco Inverter II 9.000 BTU",
+      "garantia": {
+        "produto_meses": 36,
+        "compressor_meses": 120,
+        "condicoes": "3 anos produto + ate 10 anos compressor APENAS com instalacao por credenciado Elgin.",
+        "origem": "elgin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Elgin Eco Inverter 9k Frio em varejistas BR",
+        "faixa_min": 1650,
+        "faixa_max": 2100,
+        "ponto_simulacao": 1850,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "003924/2024",
+        "codigo_evaporadora": "TAC-09CTG3-INV-I"
+      },
+      "nome_comercial": "TCL T-Pro Inverter 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha TCL T-Pro 9k Frio em varejistas BR",
+        "faixa_min": 1700,
+        "faixa_max": 2200,
+        "ponto_simulacao": 1950,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006408/2014",
+        "codigo_evaporadora": "GWC09ATAXB-D6DNA3C/I"
+      },
+      "nome_comercial": "Gree G-Top Inverter 9.000 BTU",
+      "garantia": {
+        "produto_meses": 60,
+        "compressor_meses": 120,
+        "condicoes": "Ate 5 anos produto e 10 anos compressor condicionados a instalacao por credenciado Gree.",
+        "origem": "gree.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Gree G-Top 9k Frio em varejistas BR",
+        "faixa_min": 1900,
+        "faixa_max": 2450,
+        "ponto_simulacao": 2150,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "000860/2012",
+        "codigo_evaporadora": "CBK09G"
+      },
+      "nome_comercial": "Consul Inverter Bivolt 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Consul Inverter 9k Bivolt em varejistas BR",
+        "faixa_min": 1950,
+        "faixa_max": 2500,
+        "ponto_simulacao": 2200,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      },
+      "observacoes": "Modelo Bivolt (127-220V) — atende imoveis sem rede 220V dedicada."
+    },
+    {
+      "match": {
+        "numero_registro": "007949/2024",
+        "codigo_evaporadora": "AS-09TW2RLCHB00E"
+      },
+      "nome_comercial": "Hisense Inverter 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Hisense Inverter 9k Frio em varejistas BR",
+        "faixa_min": 1600,
+        "faixa_max": 2050,
+        "ponto_simulacao": 1800,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "007467/2023",
+        "codigo_evaporadora": "PAC9FF"
+      },
+      "nome_comercial": "Philco Inverter 9.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Philco Inverter 9k Frio em varejistas BR",
+        "faixa_min": 1600,
+        "faixa_max": 2000,
+        "ponto_simulacao": 1790,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "012321/2024",
+        "codigo_evaporadora": "AR60H12C1AWNAZ"
+      },
+      "nome_comercial": "Samsung WindFree Quente/Frio 12.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Samsung WindFree 12k Quente/Frio em varejistas BR",
+        "faixa_min": 2800,
+        "faixa_max": 3600,
+        "ponto_simulacao": 3150,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "007949/2024",
+        "codigo_evaporadora": "AS-12TW2RLUHB00E"
+      },
+      "nome_comercial": "Hisense Inverter 12.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Hisense Inverter 12k Frio em varejistas BR",
+        "faixa_min": 1950,
+        "faixa_max": 2450,
+        "ponto_simulacao": 2150,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "003818/2023",
+        "codigo_evaporadora": "AS-12UW5RXVQE00A"
+      },
+      "nome_comercial": "Hisense Inverter Quente/Frio 12.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Hisense Inverter 12k Quente/Frio em varejistas BR",
+        "faixa_min": 2150,
+        "faixa_max": 2650,
+        "ponto_simulacao": 2390,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "014469/2024",
+        "codigo_evaporadora": "S3NW121L1C0"
+      },
+      "nome_comercial": "LG Dual Inverter Quente/Frio 12.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha LG Dual Inverter 12k Quente/Frio em varejistas BR",
+        "faixa_min": 2800,
+        "faixa_max": 3500,
+        "ponto_simulacao": 3100,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "005866/2016",
+        "codigo_evaporadora": "42AEVQA18M5"
+      },
+      "nome_comercial": "Midea Inverter Quente/Frio 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Midea Inverter 18k Quente/Frio em varejistas BR",
+        "faixa_min": 3600,
+        "faixa_max": 4400,
+        "ponto_simulacao": 3950,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006337/2023",
+        "codigo_evaporadora": "42EZVCA18M5"
+      },
+      "nome_comercial": "Midea AI Ecomaster Inverter 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Midea Inverter 18k Frio em varejistas BR",
+        "faixa_min": 3300,
+        "faixa_max": 4100,
+        "ponto_simulacao": 3650,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006408/2014",
+        "codigo_evaporadora": "GWC18AVDXD-D6DNA1I/I"
+      },
+      "nome_comercial": "Gree G-Top Inverter 18.000 BTU",
+      "garantia": {
+        "produto_meses": 60,
+        "compressor_meses": 120,
+        "condicoes": "Ate 5 anos produto e 10 anos compressor condicionados a instalacao por credenciado Gree.",
+        "origem": "gree.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Gree G-Top 18k Frio em varejistas BR",
+        "faixa_min": 3400,
+        "faixa_max": 4200,
+        "ponto_simulacao": 3790,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006409/2014",
+        "codigo_evaporadora": "GWH18AVDXD-D6DNA1H/I"
+      },
+      "nome_comercial": "Gree G-Top Inverter Quente/Frio 18.000 BTU",
+      "garantia": {
+        "produto_meses": 60,
+        "compressor_meses": 120,
+        "condicoes": "Ate 5 anos produto e 10 anos compressor condicionados a instalacao por credenciado Gree.",
+        "origem": "gree.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Gree G-Top 18k Quente/Frio em varejistas BR",
+        "faixa_min": 3650,
+        "faixa_max": 4500,
+        "ponto_simulacao": 4050,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "001167/2021",
+        "codigo_evaporadora": "FTKP18S5VL"
+      },
+      "nome_comercial": "Daikin EcoSwing Smart R-32 18.000 BTU",
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto + 10 anos compressor condicionados a instalacao por rede credenciada Daikin.",
+        "origem": "daikin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Daikin EcoSwing 18k Frio em varejistas BR",
+        "faixa_min": 4500,
+        "faixa_max": 5600,
+        "ponto_simulacao": 4990,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "003924/2024",
+        "codigo_evaporadora": "TAC-18CTG3-INV"
+      },
+      "nome_comercial": "TCL T-Pro Inverter 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha TCL T-Pro 18k Frio em varejistas BR",
+        "faixa_min": 3100,
+        "faixa_max": 3800,
+        "ponto_simulacao": 3400,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "009156/2024",
+        "codigo_evaporadora": "PAC18FTW"
+      },
+      "nome_comercial": "Philco Inverter 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Philco Inverter 18k Frio em varejistas BR",
+        "faixa_min": 2850,
+        "faixa_max": 3500,
+        "ponto_simulacao": 3150,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "012321/2024",
+        "codigo_evaporadora": "AR60F18C1AWNAZ"
+      },
+      "nome_comercial": "Samsung WindFree Quente/Frio 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Samsung WindFree 18k Quente/Frio em varejistas BR",
+        "faixa_min": 4300,
+        "faixa_max": 5400,
+        "ponto_simulacao": 4790,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "004733/2023",
+        "codigo_evaporadora": "S3NW18KL31C"
+      },
+      "nome_comercial": "LG Dual Inverter Quente/Frio 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha LG Dual Inverter 18k Quente/Frio em varejistas BR",
+        "faixa_min": 4200,
+        "faixa_max": 5200,
+        "ponto_simulacao": 4650,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "008946/2022",
+        "codigo_evaporadora": "KNICST18FI- 02"
+      },
+      "nome_comercial": "Agratto Inverter 18.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Agratto Inverter 18k Frio em varejistas BR",
+        "faixa_min": 2800,
+        "faixa_max": 3400,
+        "ponto_simulacao": 3050,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006724/2014",
+        "codigo_evaporadora": "HJFI24C2WB"
+      },
+      "nome_comercial": "Elgin Eco Inverter II 24.000 BTU",
+      "garantia": {
+        "produto_meses": 36,
+        "compressor_meses": 120,
+        "condicoes": "3 anos produto + ate 10 anos compressor APENAS com instalacao por credenciado Elgin.",
+        "origem": "elgin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Elgin Eco Inverter 24k Frio em varejistas BR (Frigelar)",
+        "faixa_min": 3800,
+        "faixa_max": 4600,
+        "ponto_simulacao": 4190,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006154/2015",
+        "codigo_evaporadora": "HJQI24C2WB"
+      },
+      "nome_comercial": "Elgin Eco Inverter II Quente/Frio 24.000 BTU",
+      "garantia": {
+        "produto_meses": 36,
+        "compressor_meses": 120,
+        "condicoes": "3 anos produto + ate 10 anos compressor APENAS com instalacao por credenciado Elgin.",
+        "origem": "elgin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Elgin Eco Inverter 24k Quente/Frio em varejistas BR",
+        "faixa_min": 4100,
+        "faixa_max": 4950,
+        "ponto_simulacao": 4490,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "004733/2023",
+        "codigo_evaporadora": "S3NQ24K231C"
+      },
+      "nome_comercial": "LG Dual Inverter 22.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha LG Dual Inverter 22k-24k Frio em varejistas BR",
+        "faixa_min": 4900,
+        "faixa_max": 6100,
+        "ponto_simulacao": 5450,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "006408/2014",
+        "codigo_evaporadora": "GWC24AVEXE-D6DNA1A/I"
+      },
+      "nome_comercial": "Gree G-Top Inverter 24.000 BTU",
+      "garantia": {
+        "produto_meses": 60,
+        "compressor_meses": 120,
+        "condicoes": "Ate 5 anos produto e 10 anos compressor condicionados a instalacao por credenciado Gree.",
+        "origem": "gree.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Gree G-Top 24k Frio em varejistas BR",
+        "faixa_min": 4500,
+        "faixa_max": 5600,
+        "ponto_simulacao": 4990,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "005866/2016",
+        "codigo_evaporadora": "42AEVQA24M5"
+      },
+      "nome_comercial": "Midea Inverter Quente/Frio 24.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Midea Inverter 24k Quente/Frio em varejistas BR",
+        "faixa_min": 4700,
+        "faixa_max": 5800,
+        "ponto_simulacao": 5200,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "007949/2024",
+        "codigo_evaporadora": "AS-24TW2RBWHB01E"
+      },
+      "nome_comercial": "Hisense Inverter 24.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Hisense Inverter 24k Frio em varejistas BR",
+        "faixa_min": 3900,
+        "faixa_max": 4800,
+        "ponto_simulacao": 4290,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "009156/2024",
+        "codigo_evaporadora": "PAC24FTW"
+      },
+      "nome_comercial": "Philco Inverter 24.000 BTU",
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Philco Inverter 24k Frio em varejistas BR",
+        "faixa_min": 3700,
+        "faixa_max": 4500,
+        "ponto_simulacao": 4050,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    },
+    {
+      "match": {
+        "numero_registro": "001167/2021",
+        "codigo_evaporadora": "FTHC24T5VL"
+      },
+      "nome_comercial": "Daikin EcoSwing Quente/Frio 24.000 BTU",
+      "garantia": {
+        "produto_meses": 24,
+        "compressor_meses": 120,
+        "condicoes": "2 anos produto + 10 anos compressor condicionados a instalacao por rede credenciada Daikin.",
+        "origem": "daikin.com.br (2026-11-28)"
+      },
+      "preco_referencia_brl": {
+        "precision": "commercial_line",
+        "tipo_preco": "Faixa comercial observada para a linha Daikin EcoSwing 24k Quente/Frio em varejistas BR",
+        "faixa_min": 5800,
+        "faixa_max": 7200,
+        "ponto_simulacao": 6400,
+        "data_verificacao": "2026-11-28",
+        "fonte": "Levantamento de faixa da linha comercial no varejo BR (Dufrio, Frigelar, Leveros, Central Ar, Canaltech)",
+        "url_referencia": null,
+        "condicoes_pagamento": "Referencia a vista / faixa media de mercado (varia por loja e promocoes)",
+        "disponibilidade": "Nao verificada para o codigo exato da evaporadora",
+        "nivel_confianca": "baixa"
+      }
+    }
+  ]
+}

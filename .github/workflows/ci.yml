@@ -1,0 +1,51 @@
+name: CI — Critério MVP 01
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mvp
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mvp/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild deterministic catalog from official PBE CSV
+        run: npm run catalog:build
+
+      - name: TypeScript strict typecheck
+        run: npm run typecheck
+
+      - name: Unit, pipeline and regression tests (Vitest)
+        run: npm test
+
+      - name: Static production build (Astro SSG)
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+      - name: Security audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end & accessibility tests (Playwright)
+        run: npm run test:e2e

@@ -1,10 +1,13 @@
+// @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const siteUrl = process.env.SITE_URL || 'https://criterio.exemplo.br';
+
 export default defineConfig({
-  site: 'https://criterio-prototipo.local',
+  site: siteUrl,
   output: 'static',
   integrations: [react(), sitemap()],
   vite: {

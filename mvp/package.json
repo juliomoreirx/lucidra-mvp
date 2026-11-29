@@ -6,8 +6,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run tests",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "catalog:build": "node scripts/build-catalog.ts",
+    "og:build": "node scripts/generate-og.mjs"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +27,8 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.0.2",

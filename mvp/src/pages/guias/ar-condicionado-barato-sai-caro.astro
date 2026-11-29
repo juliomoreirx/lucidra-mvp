@@ -1,0 +1,122 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../components/Layout.astro';
+import type { AcModelRecord } from '../../domain/types';
+import { DEFAULT_USAGE_PROFILE, evaluateCatalogModels } from '../../domain/tcoEngine';
+
+const split12k = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public', 'data', 'ac', 'split-12k.json'), 'utf8')
+) as AcModelRecord[];
+
+const evalRes = evaluateCatalogModels(split12k, DEFAULT_USAGE_PROFILE);
+const philco = evalRes.results.find((r) => r.model.id === 'philco-pac12fi')!;
+const elgin = evalRes.results.find((r) => r.model.id === 'elgin-hjfi12c2wb')!;
+
+const brl = (v: number, dec = 0) =>
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+const monthDiff = philco.activeMonthEnergyBrl.base - elgin.activeMonthEnergyBrl.base;
+const tcoDiff = philco.tcoTotalBrl!.base - elgin.tcoTotalBrl!.base;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Ar-condicionado barato sai caro? A conta mensal e em 5 anos de 12.000 BTU',
+  datePublished: '2026-11-28',
+  dateModified: '2026-11-28',
+  inLanguage: 'pt-BR',
+};
+---
+
+<Layout
+  title="Ar-condicionado barato sai caro? A conta mensal e em 5 anos | Critério"
+  description="Veja com números oficiais do Inmetro quanto um ar-condicionado convencional barato custa por mês na conta de luz e em 5 anos comparado a um Inverter eficiente."
+  canonicalPath="/guias/ar-condicionado-barato-sai-caro"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleJsonLd)} />
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-8">
+    <div class="space-y-3 border-b border-[#DCE4E0] pb-6">
+      <nav aria-label="Caminho" class="flex items-center gap-2 text-xs text-[#4B5C66]">
+        <a href="/guias" class="hover:text-[#142B39] underline-offset-2 hover:underline">Guias</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#142B39] font-medium">Custo Real 12.000 BTU</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#142B39] leading-tight">
+        Ar-condicionado barato sai caro? A conta mensal e em 5 anos
+      </h1>
+      <p class="text-base text-[#4B5C66] leading-relaxed">
+        <strong>Resposta direta:</strong> para quem liga o ar-condicionado todas as noites, sim. Um modelo convencional que custa R$ 350 a menos na loja pode acrescentar <strong>~{brl(monthDiff, 2)} a mais por mês de uso</strong> na conta de luz — somando cerca de <strong>{brl(tcoDiff)}</strong> de diferença em 5 anos.
+      </p>
+    </div>
+
+    <section class="space-y-4 text-sm sm:text-base text-[#2D404C] leading-relaxed">
+      <h2 class="text-xl font-bold text-[#142B39]">Comparação real (dados oficiais PBE Inmetro)</h2>
+      <p>
+        Considerando um perfil típico de quarto (<strong>8 horas por noite, 25 dias por mês, 9 meses por ano</strong>, tarifa marginal de <strong>R$ 1,00/kWh</strong>, manutenção anual de R$ 150 e instalação padrão de R$ 700 — R$ 750 no Elgin pela exigência de técnico credenciado para garantia estendida):
+      </p>
+
+      <div class="overflow-x-auto bg-white border border-[#DCE4E0] rounded-2xl p-4">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#DCE4E0] text-[#4B5C66]">
+              <th class="py-2 pr-3">Métrica</th>
+              <th class="py-2 px-3">Philco PAC12FI (Convencional)</th>
+              <th class="py-2 pl-3 text-[#0F5C52]">Elgin HJFI12C2WB (Inverter)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EFF3F0] font-mono tabular-nums">
+            <tr>
+              <td class="py-2.5 pr-3 font-sans font-medium text-[#142B39]">Preço de referência (código exato)</td>
+              <td class="py-2.5 px-3">{brl(philco.effectiveProductPriceBrl!)}</td>
+              <td class="py-2.5 pl-3">{brl(elgin.effectiveProductPriceBrl!)}</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-sans font-medium text-[#142B39]">Consumo oficial Inmetro (2.080h/ano)</td>
+              <td class="py-2.5 px-3">869 kWh/ano (IDRS 3,14)</td>
+              <td class="py-2.5 pl-3">382 kWh/ano (IDRS 7,62)</td>
+            </tr>
+            <tr class="bg-[#F8F9F6]">
+              <td class="py-2.5 pr-3 font-sans font-bold text-[#142B39]">Gasto na luz (mês de uso)</td>
+              <td class="py-2.5 px-3 font-bold">~{brl(philco.activeMonthEnergyBrl.base, 2)}/mês</td>
+              <td class="py-2.5 pl-3 font-bold text-[#0F5C52]">~{brl(elgin.activeMonthEnergyBrl.base, 2)}/mês</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-sans text-[#4B5C66]">Média mensal anualizada (÷ 12 meses)</td>
+              <td class="py-2.5 px-3">{brl(philco.annualizedMonthlyEnergyBrl.base, 2)}/mês</td>
+              <td class="py-2.5 pl-3">{brl(elgin.annualizedMonthlyEnergyBrl.base, 2)}/mês</td>
+            </tr>
+            <tr class="bg-[#E6F2EF]/50">
+              <td class="py-2.5 pr-3 font-sans font-bold text-[#142B39]">Custo total estimado em 5 anos</td>
+              <td class="py-2.5 px-3 font-bold">{brl(philco.tcoTotalBrl!.base)}</td>
+              <td class="py-2.5 pl-3 font-bold text-[#0F5C52]">{brl(elgin.tcoTotalBrl!.base)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-xl font-bold text-[#142B39] pt-2">Quando o modelo mais barato PODE fazer sentido?</h2>
+      <p>
+        Se o aparelho vai ficar em um quarto de hóspedes usado apenas 1 ou 2 horas por dia no verão (menos de 300 horas por ano), a diferença mensal na conta de luz cai para poucos reais. Nesse cenário, pagar muito a mais na compra pode demorar mais de 5 anos para se pagar.
+      </p>
+
+      <div class="rounded-2xl bg-[#FFF8EB] border border-[#F3D5A5] p-4 text-xs sm:text-sm text-[#9A4D09]">
+        <strong>Limitações desta análise:</strong> os cálculos partem do consumo laboratorial do PBE Inmetro (2.080 h/ano) ajustado proporcionalmente, com cenários de variação de -15% a +25%. Sol direto na parede, vedação do ambiente e temperatura configurada alteram o gasto real.
+      </div>
+    </section>
+
+    <div class="rounded-2xl bg-[#142B39] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-bold text-base">Faça a conta com as suas horas de uso e o preço da loja</p>
+        <p class="text-xs text-[#CBD5D0]">Gratuito, sem cadastro e com mais de 1.500 modelos oficiais do Inmetro.</p>
+      </div>
+      <a
+        href="/ar-condicionado/custo-real?modo=novo&btu=12k&h=8&d=25&m=9&t=1.00"
+        class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#167568] hover:bg-[#126257] text-white text-sm font-semibold min-h-[44px]"
+      >
+        Abrir esta simulação →
+      </a>
+    </div>
+  </article>
+</Layout>
