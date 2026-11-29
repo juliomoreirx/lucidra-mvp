@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { BRAND } from '../config/brand';
+import { BRAND, isIndexingAllowed, resolveSiteUrl } from '../config/brand';
 
 interface Props {
   title: string;
@@ -16,9 +16,10 @@ const {
   allowQueryNoIndex = false,
 } = Astro.props;
 
-const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? BRAND.defaultSiteUrl).replace(/\/$/, '');
+const siteUrl = resolveSiteUrl(Astro.site, import.meta.env.PUBLIC_SITE_URL);
 const appEnv = import.meta.env.PUBLIC_APP_ENV ?? 'development';
-const isPreviewEnv = appEnv === 'preview';
+const allowIndexing = isIndexingAllowed(appEnv, import.meta.env.PUBLIC_ALLOW_INDEXING);
+const isValidationEnv = appEnv === 'preview' || !allowIndexing;
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
 const currentPath = Astro.url.pathname;
 
@@ -68,8 +69,8 @@ const navLinks = [
       rel="stylesheet"
     />
 
-    {isPreviewEnv && <meta name="robots" content="noindex, nofollow" />}
-    {allowQueryNoIndex && !isPreviewEnv && (
+    {!allowIndexing && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    {allowQueryNoIndex && allowIndexing && (
       <script is:inline>
         if (window.location.search && window.location.search.length > 1) {
           const meta = document.createElement('meta');
@@ -90,15 +91,23 @@ const navLinks = [
       Ir para o conteúdo principal
     </a>
 
-    <!-- Identificação discreta exclusiva do ambiente de protótipo local -->
-    <div
-      role="note"
-      aria-label="Aviso de ambiente de protótipo local"
-      class="bg-[#142B39] text-[#E0E8E4] text-[11px] py-1.5 px-4 text-center border-b border-white/10"
-    >
-      <span class="font-mono uppercase tracking-wider text-[#92C9BF] mr-2">Ambiente local</span>
-      <span>Protótipo em avaliação · Dados reais do Inmetro · Links de lojas desativados</span>
-    </div>
+    <!-- Identificação discreta exibida apenas fora da produção pública indexável -->
+    {isValidationEnv && (
+      <div
+        role="note"
+        aria-label={appEnv === 'preview' ? 'Aviso de ambiente de validação' : 'Aviso de ambiente de protótipo local'}
+        class="bg-[#142B39] text-[#E0E8E4] text-[11px] py-1.5 px-4 text-center border-b border-white/10"
+      >
+        <span class="font-mono uppercase tracking-wider text-[#92C9BF] mr-2">
+          {appEnv === 'preview' ? 'Ambiente de validação' : 'Ambiente local'}
+        </span>
+        <span>
+          {appEnv === 'preview'
+            ? 'Versão provisória em avaliação · Dados oficiais do Inmetro · Links de lojas desativados'
+            : 'Protótipo em avaliação · Dados reais do Inmetro · Links de lojas desativados'}
+        </span>
+      </div>
+    )}
 
     <header class="bg-[#F8F9F6]/95 backdrop-blur-md border-b border-[#DCE4E0] sticky top-0 z-30">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">

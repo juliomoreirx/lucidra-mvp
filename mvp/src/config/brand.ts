@@ -34,3 +34,12 @@ export const BRAND = {
 export function formatPageTitle(pageTitle: string): string {
   return `${pageTitle} — ${BRAND.name}`;
 }
+
+export function resolveSiteUrl(astroSite?: URL | string, publicSiteUrl?: string): string {
+  const raw = astroSite?.toString() || publicSiteUrl || BRAND.defaultSiteUrl;
+  return raw.replace(/\/$/, '');
+}
+
+export function isIndexingAllowed(appEnv?: string, allowIndexingFlag?: string): boolean {
+  return appEnv === 'production' && allowIndexingFlag === 'true';
+}
